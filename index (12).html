@@ -319,7 +319,7 @@ const P=[
  {n:"TURIN BRILLIANT 60x120 ESP",c:"marbre",t:"Effet marbre, brillant",m:"Fond crème et fines veines. Origine : Espagne.",k:"marble",i:"TURIN BRILLIANT 60x120 ESP.jpeg"}  // ← nom exact du fichier
 ];
 const grid=document.getElementById("grid");
-grid.innerHTML=P.map(p=>`<article class="card" data-c="${p.c}"><div class="sw ${p.k}"><img src="${encodeURI(p.i)}" alt="Carrelage ${p.n} : ${lc(p.t)}" data-name="${p.n}" loading="lazy" decoding="async" onerror="imgFail(this)"></div><div class="b"><span class="tag">${p.t}</span><h3>${p.n}</h3><p class="meta">${p.m}</p><a class="ask" href="${WA}?text=${encodeURIComponent("Bonjour Calicarreaux, je souhaite des informations sur : "+p.n)}" target="_blank" rel="noopener">Demander sur WhatsApp</a></div></article>`).join("");
+grid.innerHTML=P.map(p=>`<article class="card" data-c="${p.c}"><div class="sw ${p.k}"><img src="${encodeURI(p.i)}" alt="Carrelage ${p.n} : ${lc(p.t)}" data-name="${p.n}" decoding="async"> onerror="imgFail(this)"></div><div class="b"><span class="tag">${p.t}</span><h3>${p.n}</h3><p class="meta">${p.m}</p><a class="ask" href="${WA}?text=${encodeURIComponent("Bonjour Calicarreaux, je souhaite des informations sur : "+p.n)}" target="_blank" rel="noopener">Demander sur WhatsApp</a></div></article>`).join("");
 document.querySelectorAll(".f").forEach(b=>b.addEventListener("click",()=>{
   document.querySelectorAll(".f").forEach(x=>x.setAttribute("aria-pressed",x===b));
   const f=b.dataset.f;
