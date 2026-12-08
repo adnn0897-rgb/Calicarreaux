@@ -319,7 +319,7 @@ const P=[
  {n:"TURIN BRILLIANT 60x120 ESP",c:"marbre",t:"Effet marbre, brillant",m:"Fond crème et fines veines. Origine : Espagne.",k:"marble",i:"TURIN BRILLIANT 60x120 ESP.jpeg"}  // ← nom exact du fichier
 ];
 const grid=document.getElementById("grid");
-grid.innerHTML=P.map(p=>`<article class="card" data-c="${p.c}"><div class="sw ${p.k}"><img src="${encodeURI(p.i)}" alt="Carrelage ${p.n} : ${lc(p.t)}" data-name="${p.n}" decoding="async"> onerror="imgFail(this)"></div><div class="b"><span class="tag">${p.t}</span><h3>${p.n}</h3><p class="meta">${p.m}</p><a class="ask" href="${WA}?text=${encodeURIComponent("Bonjour Calicarreaux, je souhaite des informations sur : "+p.n)}" target="_blank" rel="noopener">Demander sur WhatsApp</a></div></article>`).join("");
+grid.innerHTML=P.map(p=>`<article class="card" data-c="${p.c}"><div class="sw ${p.k}"><img src="${encodeURI(p.i)}" alt="Carrelage ${p.n} : ${lc(p.t)}" data-name="${p.n}" loading="lazy" decoding="async" onerror="imgFail(this)"></div><div class="b"><span class="tag">${p.t}</span><h3>${p.n}</h3><p class="meta">${p.m}</p><a class="ask" href="${WA}?text=${encodeURIComponent("Bonjour Calicarreaux, je souhaite des informations sur : "+p.n)}" target="_blank" rel="noopener">Demander sur WhatsApp</a></div></article>`).join("");
 document.querySelectorAll(".f").forEach(b=>b.addEventListener("click",()=>{
   document.querySelectorAll(".f").forEach(x=>x.setAttribute("aria-pressed",x===b));
   const f=b.dataset.f;
@@ -336,18 +336,18 @@ document.querySelectorAll(".f").forEach(b=>b.addEventListener("click",()=>{
      (majuscules, espaces et extension .jpeg / .jpg / .png compris).
      Exemple : i:"ANITA 25x75 amb.jpeg"   (le nom affiché reste celui de  n:"…") */
 const A=[
- {n:"ANITA 25x75 amb",t:"Effet marbre blanc, veines grises",d:"Salle de bain lumineuse, avec pièce décor en relief.",k:"marble",i:"ANITA 25x75 amb.jpeg"},  // ← nom exact du fichier
- {n:"AREA 25x75 amb",t:"Effet marbre blanc, fines veines",d:"Une salle de bain claire autour de la baignoire, avec décor en relief.",k:"marble",i:"AREA 25x75 amb.jpeg"},  // ← nom exact du fichier
- {n:"BLAN MAT 25x75 amb",t:"Blanc mat uni",d:"Un blanc sobre qui met en valeur le mobilier, avec décor en relief.",k:"blanc",i:"BLAN MAT 25x75 amb.jpeg"},  // ← nom exact du fichier
- {n:"CHELSEA 25x75 amb",t:"Beige clair et gris, aspect béton",d:"Deux teintes assorties et un décor en relief pour une salle de bain moderne.",k:"beton",i:"CHELSEA 25x75 amb.jpeg"},  // ← nom exact du fichier
- {n:"LUNA 25x75 amb",t:"Crème clair, mat",d:"Une teinte douce pour une salle de bain apaisante, avec décor en relief.",k:"pierre",i:"LUNA 25x75 amb.jpeg"},  // ← nom exact du fichier
- {n:"MARBELLA 25x75 amb",t:"Crème lumineux",d:"Une ambiance de cuisine chaleureuse, avec pièce décor en relief.",k:"pierre",i:"MARBELLA 25x75 amb.jpeg"},  // ← nom exact du fichier
- {n:"MONACO 25x75 amb",t:"Effet marbre blanc, veines dorées",d:"Un veinage doré élégant pour une salle de bain de caractère.",k:"marble",i:"MONACO 25x75 amb.jpeg"},  // ← nom exact du fichier
- {n:"NATHALI 25x75 amb",t:"Effet marbre blanc, veines dorées et bleutées",d:"Un marbre raffiné pour la douche et l’espace vasque.",k:"marble",i:"NATHALI 25x75 amb.jpeg"},  // ← nom exact du fichier
- {n:"PARGAS 25x75 amb",t:"Effet marbre crème et noir, veines dorées",d:"Deux teintes assorties : crème veiné d’or et noir intense.",k:"pierre",i:"PARGAS 25x75 amb.jpeg"},  // ← nom exact du fichier
- {n:"RIVER 25x75 amb",t:"Beige clair et gris, aspect béton",d:"Un décor graphique en relief pour une salle de bain contemporaine.",k:"beton",i:"RIVER 25x75 amb.jpeg"},  // ← nom exact du fichier
- {n:"SELECTA 25x75 amb",t:"Tons neutres, du clair au gris",d:"Une palette sobre pour une salle de bain épurée, avec décor en relief.",k:"beton",i:"SELECTA 25x75 amb.jpeg"},  // ← nom exact du fichier
- {n:"TRAVERTIN BEIGE 25x75 amb",t:"Effet travertin beige",d:"Un aspect pierre naturelle pour une salle de bain chaleureuse.",k:"pierre",i:"TRAVERTIN BEIGE 25x75 amb.jpeg"}  // ← nom exact du fichier
+ {n:"ANITA 25x75",t:"Effet marbre blanc, veines grises",d:"Salle de bain lumineuse, avec pièce décor en relief.",k:"marble",i:"ANITA 25x75 amb.jpeg"},  // ← nom exact du fichier
+ {n:"AREA 25x75",t:"Effet marbre blanc, fines veines",d:"Une salle de bain claire autour de la baignoire, avec décor en relief.",k:"marble",i:"AREA 25x75 amb.jpeg"},  // ← nom exact du fichier
+ {n:"BLAN MAT 25x75",t:"Blanc mat uni",d:"Un blanc sobre qui met en valeur le mobilier, avec décor en relief.",k:"blanc",i:"BLAN MAT 25x75 amb.jpeg"},  // ← nom exact du fichier
+ {n:"CHELSEA 25x75",t:"Beige clair et gris, aspect béton",d:"Deux teintes assorties et un décor en relief pour une salle de bain moderne.",k:"beton",i:"CHELSEA 25x75 amb.jpeg"},  // ← nom exact du fichier
+ {n:"LUNA 25x75",t:"Crème clair, mat",d:"Une teinte douce pour une salle de bain apaisante, avec décor en relief.",k:"pierre",i:"LUNA 25x75 amb.jpeg"},  // ← nom exact du fichier
+ {n:"MARBELLA 25x75",t:"Crème lumineux",d:"Une ambiance de cuisine chaleureuse, avec pièce décor en relief.",k:"pierre",i:"MARBELLA 25x75 amb.jpeg"},  // ← nom exact du fichier
+ {n:"MONACO 25x75",t:"Effet marbre blanc, veines dorées",d:"Un veinage doré élégant pour une salle de bain de caractère.",k:"marble",i:"MONACO 25x75 amb.jpeg"},  // ← nom exact du fichier
+ {n:"NATHALI 25x75",t:"Effet marbre blanc, veines dorées et bleutées",d:"Un marbre raffiné pour la douche et l’espace vasque.",k:"marble",i:"NATHALI 25x75 amb.jpeg"},  // ← nom exact du fichier
+ {n:"PARGAS 25x75",t:"Effet marbre crème et noir, veines dorées",d:"Deux teintes assorties : crème veiné d’or et noir intense.",k:"pierre",i:"PARGAS 25x75 amb.jpeg"},  // ← nom exact du fichier
+ {n:"RIVER 25x75",t:"Beige clair et gris, aspect béton",d:"Un décor graphique en relief pour une salle de bain contemporaine.",k:"beton",i:"RIVER 25x75 amb.jpeg"},  // ← nom exact du fichier
+ {n:"SELECTA 25x75",t:"Tons neutres, du clair au gris",d:"Une palette sobre pour une salle de bain épurée, avec décor en relief.",k:"beton",i:"SELECTA 25x75 amb.jpeg"},  // ← nom exact du fichier
+ {n:"TRAVERTIN BEIGE 25x75",t:"Effet travertin beige",d:"Un aspect pierre naturelle pour une salle de bain chaleureuse.",k:"pierre",i:"TRAVERTIN BEIGE 25x75 amb.jpeg"}  // ← nom exact du fichier
 ];
 const tk=document.getElementById("tk"),aw=document.getElementById("aw"),pz=document.getElementById("pz"),sl=document.getElementById("sl");
 const card=a=>`<article class="amb"><div class="ph sw ${a.k}"><img src="${encodeURI(a.i)}" alt="Carrelage ${a.n} : ${lc(a.t)}" data-name="${a.n}" loading="lazy" decoding="async" onerror="imgFail(this)"></div><div class="b"><span class="tag">${a.t}</span><h3>${a.n}</h3><p class="meta">${a.d}</p><a class="btn btn-g btn-s" href="${WA}?text=${encodeURIComponent("Bonjour Calicarreaux, l’ambiance « "+a.n+" » m’intéresse. Pouvez-vous me conseiller ?")}" target="_blank" rel="noopener"><svg class="i"><use href="#wa"/></svg>Demander sur WhatsApp</a></div></article>`;
