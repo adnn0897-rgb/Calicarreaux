@@ -102,6 +102,8 @@ nav a.l:hover::after{width:100%}
 .card.solo .sw{aspect-ratio:1/2}
 .card.solo.sq .sw{aspect-ratio:4/5}
 .fl[hidden]{display:none}
+.f .n{margin-left:4px;font-weight:600;opacity:.55}
+.f[aria-pressed=true] .n{opacity:.8}
 .fl2{margin-top:-14px}
 .fl2 .f{padding:7px 16px;font-size:13px}
 .fl2 .lbl{align-self:center;margin-right:2px;font-size:13px;font-weight:600;color:#71717A}
@@ -254,7 +256,7 @@ footer a:hover{color:#fff}
 
 <section id="ambiances">
   <div class="wrap">
-    <div class="sh"><h2>Ambiances</h2><p>Douze ambiances pour imaginer vos carreaux, pièce par pièce. Le défilement s’arrête quand vous survolez une carte.</p></div>
+    <div class="sh"><h2>Ambiances</h2><p>Des ambiances pour imaginer vos carreaux, pièce par pièce. Le défilement s’arrête quand vous survolez une carte.</p></div>
     <div class="cl"><button class="ctb" id="pz" aria-pressed="false">Pause</button><button class="ctb" id="sl" aria-pressed="false">Ralentir</button></div>
   </div>
   <div id="ag"></div>
@@ -375,18 +377,24 @@ const cat=document.getElementById("cat"),fl=document.getElementById("fl"),fl2=do
 const effs=[...new Set(P.map(p=>p.c))].sort((a,b)=>effRank(a)-effRank(b));
 const fmtsOf=e=>byFormat(P.filter(p=>p.c===e));
 cat.innerHTML=effs.map(e=>`<div class="fg" data-e="${e}"><h3 class="fh">${effLabel(e)}</h3>${fmtsOf(e).map(g=>`<div class="sub" data-k="${g.k}"><h4 class="fh2">Format ${g.f}</h4><div class="grid${g.items.some(x=>x.solo)?" slim":""}">${g.items.map(cardP).join("")}</div></div>`).join("")}</div>`).join("");
-fl.innerHTML='<button class="f" data-f="all" aria-pressed="true">Tout</button>'+effs.map(e=>`<button class="f" data-f="${e}" aria-pressed="false">${effLabel(e)}</button>`).join("");
-let curE="all";
-const showCat=(e,k)=>{curE=e;cat.querySelectorAll(".fg").forEach(g=>{g.hidden=!(e==="all"||g.dataset.e===e);g.querySelectorAll(".sub").forEach(s=>{s.hidden=e!=="all"&&k!=="all"&&s.dataset.k!==k})})};
-const buildSub=e=>{const fm=e==="all"?[]:fmtsOf(e);fl2.hidden=fm.length<2;fl2.innerHTML=fm.length<2?"":'<span class="lbl">Dimensions :</span><button class="f" data-k="all" aria-pressed="true">Toutes</button>'+fm.map(g=>`<button class="f" data-k="${g.k}" aria-pressed="false">${g.f}</button>`).join("")};
-fl.addEventListener("click",ev=>{const b=ev.target.closest(".f");if(!b)return;fl.querySelectorAll(".f").forEach(x=>x.setAttribute("aria-pressed",x===b));buildSub(b.dataset.f);showCat(b.dataset.f,"all")});
-fl2.addEventListener("click",ev=>{const b=ev.target.closest(".f");if(!b)return;fl2.querySelectorAll(".f").forEach(x=>x.setAttribute("aria-pressed",x===b));showCat(curE,b.dataset.k)});
+const cnt=e=>e==="all"?P.length:P.filter(p=>p.c===e).length;
+fl.innerHTML=["all"].concat(effs).map((e,i)=>`<button class="f" data-f="${e}" aria-pressed="${i===0}">${e==="all"?"Tout":effLabel(e)} <span class="n">${cnt(e)}</span></button>`).join("");
+const state={e:"all",k:"all"};
+const render=()=>cat.querySelectorAll(".fg").forEach(g=>{
+  const on=state.e==="all"||g.dataset.e===state.e;
+  g.hidden=!on;
+  g.querySelectorAll(".sub").forEach(sb=>{sb.hidden=!(on&&(state.e==="all"||state.k==="all"||sb.dataset.k===state.k))});
+});
+const buildSub=e=>{const fm=e==="all"?[]:fmtsOf(e);fl2.hidden=fm.length<2;fl2.innerHTML=fm.length<2?"":'<span class="lbl">Dimensions :</span><button class="f" data-k="all" aria-pressed="true">Toutes</button>'+fm.map(g=>`<button class="f" data-k="${g.k}" aria-pressed="false">${g.f} <span class="n">${g.items.length}</span></button>`).join("")};
+fl.addEventListener("click",ev=>{const b=ev.target.closest(".f");if(!b)return;fl.querySelectorAll(".f").forEach(x=>x.setAttribute("aria-pressed",x===b));state.e=b.dataset.f;state.k="all";buildSub(state.e);render()});
+fl2.addEventListener("click",ev=>{const b=ev.target.closest(".f");if(!b)return;fl2.querySelectorAll(".f").forEach(x=>x.setAttribute("aria-pressed",x===b));state.k=b.dataset.k;render()});
 
 /* ───── AMBIANCES : vos photos ─────
    Emplacement : à la racine du site (même niveau que index.html)
    → i:"…"  = NOM EXACT de votre fichier (majuscules, espaces et extension .jpeg / .jpg / .png compris).
    → f:"…"  = dimension (ex. 25x75, 30x60) : chaque dimension a automatiquement sa propre rangée.
-     (25x75 et 75x25 sont regroupés ensemble). Le nom affiché est celui de  n:"…". */
+     (25x75 et 75x25 sont regroupés ensemble). Le nom affiché est celui de  n:"…".
+   → solo:1 = photo seule, sans texte. Pour afficher nom, description et bouton WhatsApp, remplacez solo:1 par n:"…", t:"…", d:"…". */
 const A=[
  {n:"ANITA 25x75",f:"25x75",t:"Effet marbre blanc, veines grises",d:"Salle de bain lumineuse, avec pièce décor en relief.",k:"marble",i:"ANITA 25x75 amb.jpeg"},  // ← nom exact du fichier
  {n:"AREA 25x75",f:"25x75",t:"Effet marbre blanc, fines veines",d:"Une salle de bain claire autour de la baignoire, avec décor en relief.",k:"marble",i:"AREA 25x75 amb.jpeg"},  // ← nom exact du fichier
@@ -399,10 +407,25 @@ const A=[
  {n:"PARGAS 25x75",f:"25x75",t:"Effet marbre crème et noir, veines dorées",d:"Deux teintes assorties : crème veiné d’or et noir intense.",k:"pierre",i:"PARGAS 25x75 amb.jpeg"},  // ← nom exact du fichier
  {n:"RIVER 25x75",f:"25x75",t:"Beige clair et gris, aspect béton",d:"Un décor graphique en relief pour une salle de bain contemporaine.",k:"beton",i:"RIVER 25x75 amb.jpeg"},  // ← nom exact du fichier
  {n:"SELECTA 25x75",f:"25x75",t:"Tons neutres, du clair au gris",d:"Une palette sobre pour une salle de bain épurée, avec décor en relief.",k:"beton",i:"SELECTA 25x75 amb.jpeg"},  // ← nom exact du fichier
- {n:"TRAVERTIN BEIGE 25x75",f:"25x75",t:"Effet travertin beige",d:"Un aspect pierre naturelle pour une salle de bain chaleureuse.",k:"pierre",i:"TRAVERTIN BEIGE 25x75 amb.jpeg"}  // ← nom exact du fichier
+ {n:"TRAVERTIN BEIGE 25x75",f:"25x75",t:"Effet travertin beige",d:"Un aspect pierre naturelle pour une salle de bain chaleureuse.",k:"pierre",i:"TRAVERTIN BEIGE 25x75 amb.jpeg"},  // ← nom exact du fichier
+ {f:"30x60",solo:1,i:"WhatsApp Image 2026-12-11 at 01.35.09.jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"30x60",solo:1,i:"WhatsApp Image 2026-12-11 at 01.35.10.jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"30x60",solo:1,i:"WhatsApp Image 2026-12-11 at 01.35.22.jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"30x60",solo:1,i:"WhatsApp Image 2026-12-11 at 01.35.22 (1).jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"30x60",solo:1,i:"WhatsApp Image 2026-12-11 at 01.35.22 (2).jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"30x60",solo:1,i:"WhatsApp Image 2026-12-11 at 01.35.22 (3).jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"30x60",solo:1,i:"WhatsApp Image 2026-12-11 at 01.35.22 (4).jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"30x60",solo:1,i:"WhatsApp Image 2026-12-11 at 01.35.23.jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"30x60",solo:1,i:"WhatsApp Image 2026-12-11 at 01.35.23 (1).jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"30x60",solo:1,i:"WhatsApp Image 2026-12-11 at 01.35.23 (2).jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"30x60",solo:1,i:"WhatsApp Image 2026-12-11 at 01.35.23 (3).jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"30x60",solo:1,i:"WhatsApp Image 2026-12-11 at 01.35.23 (4).jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"30x60",solo:1,i:"WhatsApp Image 2026-12-11 at 01.35.23 (5).jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"30x60",solo:1,i:"WhatsApp Image 2026-12-11 at 01.35.23 (6).jpeg"}  // ← nom exact du fichier (photo seule)
 ];
 const ag=document.getElementById("ag"),pz=document.getElementById("pz"),sl=document.getElementById("sl");
-const card=a=>`<article class="amb"><div class="ph sw ${a.k}"><img src="${encodeURI(a.i)}" alt="Carrelage ${a.n} : ${lc(a.t)}" data-name="${a.n}" loading="lazy" decoding="async" onerror="imgFail(this)"></div><div class="b"><span class="tag">${a.t}</span><h3>${a.n}</h3><p class="meta">${a.d}</p><a class="btn btn-g btn-s" href="${WA}?text=${encodeURIComponent("Bonjour Calicarreaux, l’ambiance « "+a.n+" » m’intéresse. Pouvez-vous me conseiller ?")}" target="_blank" rel="noopener"><svg class="i"><use href="#wa"/></svg>Demander sur WhatsApp</a></div></article>`;
+const cardFull=a=>`<article class="amb"><div class="ph sw ${a.k}"><img src="${encodeURI(a.i)}" alt="Carrelage ${a.n} : ${lc(a.t)}" data-name="${a.n}" loading="lazy" decoding="async" onerror="imgFail(this)"></div><div class="b"><span class="tag">${a.t}</span><h3>${a.n}</h3><p class="meta">${a.d}</p><a class="btn btn-g btn-s" href="${WA}?text=${encodeURIComponent("Bonjour Calicarreaux, l’ambiance « "+a.n+" » m’intéresse. Pouvez-vous me conseiller ?")}" target="_blank" rel="noopener"><svg class="i"><use href="#wa"/></svg>Demander sur WhatsApp</a></div></article>`;
+const card=a=>a.solo?`<article class="amb solo"><div class="ph sw ${a.k||"pierre"}"><img src="${encodeURI(a.i)}" alt="Carrelage ${a.f} en ambiance" data-quiet="1" loading="lazy" decoding="async" onerror="imgFail(this)"></div></article>`:cardFull(a);
 const AG=byFormat(A);
 ag.innerHTML=AG.map(g=>{const m=g.items.length,r=Math.max(1,Math.ceil(2600/(m*332))),half=Array.from({length:r},()=>g.items.map(card).join("")).join("");
   return `<div class="fg"><div class="wrap"><h3 class="fh">Format ${g.f}</h3></div><div class="amb-w" data-m="${m}" data-n="${m*r}"><div class="track">${half+half}</div></div></div>`}).join("");
