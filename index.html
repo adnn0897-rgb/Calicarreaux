@@ -101,6 +101,15 @@ nav a.l:hover::after{width:100%}
 .card.solo{align-self:start}
 .card.solo .sw{aspect-ratio:1/2}
 .card.solo.sq .sw{aspect-ratio:4/5}
+.fl[hidden]{display:none}
+.fl2{margin-top:-14px}
+.fl2 .f{padding:7px 16px;font-size:13px}
+.fl2 .lbl{align-self:center;margin-right:2px;font-size:13px;font-weight:600;color:#71717A}
+.fh2{display:flex;align-items:center;gap:12px;margin:26px 0 14px;font:700 14px/1 'Plus Jakarta Sans',sans-serif;color:var(--g7)}
+.fh2::after{content:"";flex:1;height:1px;background:var(--line)}
+#cat .fg+.fg{margin-top:0}
+#cat .fg{margin-bottom:48px}
+#cat .fg:last-child{margin-bottom:0}
 .card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;animation:fade .4s both}
 .card.hide{display:none}
 @keyframes fade{from{opacity:0;transform:scale(.97)}}
@@ -236,7 +245,8 @@ footer a:hover{color:#fff}
 <section class="mint" id="catalogue">
   <div class="wrap">
     <div class="sh"><h2>Notre catalogue</h2><p>Un aperçu de nos familles de carreaux. Les références évoluent selon les arrivages : demandez-nous la disponibilité par WhatsApp.</p></div>
-    <div class="fl" id="fl" role="group" aria-label="Filtrer par format"></div>
+    <div class="fl" id="fl" role="group" aria-label="Filtrer par effet"></div>
+    <div class="fl fl2" id="fl2" role="group" aria-label="Filtrer par dimension" hidden></div>
     <div id="cat"></div>
     <p class="note">Visuels indicatifs. Les couleurs et textures réelles sont à découvrir en magasin.</p>
   </div>
@@ -317,7 +327,8 @@ function imgFail(img){
 /* ───── CATALOGUE : vos photos ─────
    Emplacement : à la racine du site (même niveau que index.html)
    → i:"…"  = NOM EXACT de votre fichier (majuscules, espaces et extension .jpeg / .jpg / .png compris).
-   → f:"…"  = format / dimension (ex. 120x120, 120x60, 40x40) : chaque format a automatiquement sa propre rubrique.
+   → c:"…"  = effet / matière, classement principal : marbre, beton, pierre, bois (un nouvel effet crée sa propre rubrique).
+   → f:"…"  = format / dimension (ex. 120x120, 120x60, 40x40) : second niveau, à l’intérieur de chaque effet.
    → solo:1 = photo affichée seule, sans nom ni texte (il suffit de donner f, solo et i).
    Espaces et accents sont gérés automatiquement (encodeURI) : n’écrivez pas %20. */
 const P=[
@@ -328,28 +339,28 @@ const P=[
  {n:"NICE IVORY MAT 120x120 Turkey",f:"120x120",c:"beton",t:"Effet béton, mat",m:"Ivoire clair presque uni, fini mat. Origine : Turquie.",k:"blanc",i:"NICE IVORY MAT 120x120 Turkey.jpeg"},  // ← nom exact du fichier
  {n:"TRAVERTINO 120x120 Turkey",f:"120x120",c:"pierre",t:"Effet travertin, mat",m:"Veinage vertical naturel en tons clairs. Origine : Turquie.",k:"pierre",i:"TRAVERTINO 120x120 Turkey.jpeg"},  // ← nom exact du fichier
  {n:"TURIN BRILLIANT 60x120 ESP",f:"120x60",c:"marbre",t:"Effet marbre, brillant",m:"Fond crème et fines veines. Origine : Espagne.",k:"marble",i:"TURIN BRILLIANT 60x120 ESP.jpeg"},  // ← nom exact du fichier
- {f:"120x60",solo:1,i:"WhatsApp Image 2026-12-10 at 22.30.37.jpeg"},  // ← nom exact du fichier (photo seule)
- {f:"120x60",solo:1,i:"WhatsApp Image 2026-12-10 at 22.30.41.jpeg"},  // ← nom exact du fichier (photo seule)
- {f:"120x60",solo:1,i:"WhatsApp Image 2026-12-10 at 22.30.49.jpeg"},  // ← nom exact du fichier (photo seule)
- {f:"120x60",solo:1,i:"WhatsApp Image 2026-12-10 at 22.30.49 (1).jpeg"},  // ← nom exact du fichier (photo seule)
- {f:"120x60",solo:1,i:"WhatsApp Image 2026-12-10 at 22.30.50.jpeg"},  // ← nom exact du fichier (photo seule)
- {f:"120x60",solo:1,i:"WhatsApp Image 2026-12-10 at 22.30.50 (1).jpeg"},  // ← nom exact du fichier (photo seule)
- {f:"120x60",solo:1,i:"WhatsApp Image 2026-12-10 at 22.30.50 (2).jpeg"},  // ← nom exact du fichier (photo seule)
- {f:"120x60",solo:1,i:"WhatsApp Image 2026-12-10 at 22.30.50 (3).jpeg"},  // ← nom exact du fichier (photo seule)
- {f:"120x60",solo:1,i:"WhatsApp Image 2026-12-10 at 22.30.50 (4).jpeg"},  // ← nom exact du fichier (photo seule)
- {f:"120x60",solo:1,i:"WhatsApp Image 2026-12-10 at 22.30.51.jpeg"},  // ← nom exact du fichier (photo seule)
- {f:"40x40",solo:1,i:"WhatsApp Image 2026-12-10 at 22.31.12.jpeg"},  // ← nom exact du fichier (photo seule)
- {f:"40x40",solo:1,i:"WhatsApp Image 2026-12-10 at 22.31.13.jpeg"},  // ← nom exact du fichier (photo seule)
- {f:"40x40",solo:1,i:"WhatsApp Image 2026-12-10 at 22.31.14.jpeg"},  // ← nom exact du fichier (photo seule)
- {f:"40x40",solo:1,i:"WhatsApp Image 2026-12-10 at 22.31.21.jpeg"},  // ← nom exact du fichier (photo seule)
- {f:"40x40",solo:1,i:"WhatsApp Image 2026-12-10 at 22.31.21 (1).jpeg"},  // ← nom exact du fichier (photo seule)
- {f:"40x40",solo:1,i:"WhatsApp Image 2026-12-10 at 22.31.25.jpeg"},  // ← nom exact du fichier (photo seule)
- {f:"40x40",solo:1,i:"WhatsApp Image 2026-12-10 at 22.31.26.jpeg"},  // ← nom exact du fichier (photo seule)
- {f:"40x40",solo:1,i:"WhatsApp Image 2026-12-10 at 22.31.26 (1).jpeg"},  // ← nom exact du fichier (photo seule)
- {f:"40x40",solo:1,i:"WhatsApp Image 2026-12-10 at 22.31.26 (2).jpeg"},  // ← nom exact du fichier (photo seule)
- {f:"40x40",solo:1,i:"WhatsApp Image 2026-12-10 at 22.31.26 (3).jpeg"},  // ← nom exact du fichier (photo seule)
- {f:"40x40",solo:1,i:"WhatsApp Image 2026-12-10 at 22.31.26 (4).jpeg"},  // ← nom exact du fichier (photo seule)
- {f:"40x40",solo:1,i:"WhatsApp Image 2026-12-10 at 22.31.28.jpeg"}  // ← nom exact du fichier (photo seule)
+ {f:"120x60",solo:1,c:"marbre",i:"WhatsApp Image 2026-12-10 at 22.30.37.jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"120x60",solo:1,c:"marbre",i:"WhatsApp Image 2026-12-10 at 22.30.41.jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"120x60",solo:1,c:"marbre",i:"WhatsApp Image 2026-12-10 at 22.30.49.jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"120x60",solo:1,c:"marbre",i:"WhatsApp Image 2026-12-10 at 22.30.49 (1).jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"120x60",solo:1,c:"bois",i:"WhatsApp Image 2026-12-10 at 22.30.50.jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"120x60",solo:1,c:"marbre",i:"WhatsApp Image 2026-12-10 at 22.30.50 (1).jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"120x60",solo:1,c:"marbre",i:"WhatsApp Image 2026-12-10 at 22.30.50 (2).jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"120x60",solo:1,c:"bois",i:"WhatsApp Image 2026-12-10 at 22.30.50 (3).jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"120x60",solo:1,c:"marbre",i:"WhatsApp Image 2026-12-10 at 22.30.50 (4).jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"120x60",solo:1,c:"bois",i:"WhatsApp Image 2026-12-10 at 22.30.51.jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"40x40",solo:1,c:"marbre",i:"WhatsApp Image 2026-12-10 at 22.31.12.jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"40x40",solo:1,c:"marbre",i:"WhatsApp Image 2026-12-10 at 22.31.13.jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"40x40",solo:1,c:"beton",i:"WhatsApp Image 2026-12-10 at 22.31.14.jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"40x40",solo:1,c:"beton",i:"WhatsApp Image 2026-12-10 at 22.31.21.jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"40x40",solo:1,c:"marbre",i:"WhatsApp Image 2026-12-10 at 22.31.21 (1).jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"40x40",solo:1,c:"marbre",i:"WhatsApp Image 2026-12-10 at 22.31.25.jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"40x40",solo:1,c:"marbre",i:"WhatsApp Image 2026-12-10 at 22.31.26.jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"40x40",solo:1,c:"beton",i:"WhatsApp Image 2026-12-10 at 22.31.26 (1).jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"40x40",solo:1,c:"marbre",i:"WhatsApp Image 2026-12-10 at 22.31.26 (2).jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"40x40",solo:1,c:"beton",i:"WhatsApp Image 2026-12-10 at 22.31.26 (3).jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"40x40",solo:1,c:"beton",i:"WhatsApp Image 2026-12-10 at 22.31.26 (4).jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"40x40",solo:1,c:"bois",i:"WhatsApp Image 2026-12-10 at 22.31.28.jpeg"}  // ← nom exact du fichier (photo seule)
 ];
 const fk=f=>f.toLowerCase().replace(/\s/g,"").split("x").map(Number).sort((a,b)=>a-b).join("x");
 const area=f=>f.toLowerCase().split("x").reduce((a,b)=>a*b,1);
@@ -357,13 +368,19 @@ const byFormat=list=>{const g={};list.forEach(x=>{const k=fk(x.f);(g[k]=g[k]||{k
 const cardP=p=>p.solo
  ?`<article class="card solo${p.f.toLowerCase().split("x")[0]===p.f.toLowerCase().split("x")[1]?" sq":""}"><div class="sw pierre"><img src="${encodeURI(p.i)}" alt="Carrelage ${p.f} en showroom" data-quiet="1" loading="lazy" decoding="async" onerror="imgFail(this)"></div></article>`
  :`<article class="card"><div class="sw ${p.k}"><img src="${encodeURI(p.i)}" alt="Carrelage ${p.n} : ${lc(p.t)}" data-name="${p.n}" loading="lazy" decoding="async" onerror="imgFail(this)"></div><div class="b"><span class="tag">${p.t}</span><h3>${p.n}</h3><p class="meta">${p.m}</p><a class="ask" href="${WA}?text=${encodeURIComponent("Bonjour Calicarreaux, je souhaite des informations sur : "+p.n)}" target="_blank" rel="noopener">Demander sur WhatsApp</a></div></article>`;
-const cat=document.getElementById("cat"),fl=document.getElementById("fl"),PG=byFormat(P);
-cat.innerHTML=PG.map(g=>`<div class="fg" data-k="${g.k}"><h3 class="fh">Format ${g.f}</h3><div class="grid${g.items.some(x=>x.solo)?" slim":""}">${g.items.map(cardP).join("")}</div></div>`).join("");
-fl.innerHTML='<button class="f" data-f="all" aria-pressed="true">Tout</button>'+PG.map(g=>`<button class="f" data-f="${g.k}" aria-pressed="false">${g.f}</button>`).join("");
-fl.querySelectorAll(".f").forEach(b=>b.addEventListener("click",()=>{
-  fl.querySelectorAll(".f").forEach(x=>x.setAttribute("aria-pressed",x===b));
-  cat.querySelectorAll(".fg").forEach(g=>{g.hidden=!(b.dataset.f==="all"||g.dataset.k===b.dataset.f)});
-}));
+const EFF=[["marbre","Effet marbre"],["beton","Effet béton"],["pierre","Effet pierre"],["bois","Effet bois"]];
+const effRank=k=>{const i=EFF.findIndex(e=>e[0]===k);return i<0?99:i};
+const effLabel=k=>{const e=EFF.find(x=>x[0]===k);return e?e[1]:"Effet "+k};
+const cat=document.getElementById("cat"),fl=document.getElementById("fl"),fl2=document.getElementById("fl2");
+const effs=[...new Set(P.map(p=>p.c))].sort((a,b)=>effRank(a)-effRank(b));
+const fmtsOf=e=>byFormat(P.filter(p=>p.c===e));
+cat.innerHTML=effs.map(e=>`<div class="fg" data-e="${e}"><h3 class="fh">${effLabel(e)}</h3>${fmtsOf(e).map(g=>`<div class="sub" data-k="${g.k}"><h4 class="fh2">Format ${g.f}</h4><div class="grid${g.items.some(x=>x.solo)?" slim":""}">${g.items.map(cardP).join("")}</div></div>`).join("")}</div>`).join("");
+fl.innerHTML='<button class="f" data-f="all" aria-pressed="true">Tout</button>'+effs.map(e=>`<button class="f" data-f="${e}" aria-pressed="false">${effLabel(e)}</button>`).join("");
+let curE="all";
+const showCat=(e,k)=>{curE=e;cat.querySelectorAll(".fg").forEach(g=>{g.hidden=!(e==="all"||g.dataset.e===e);g.querySelectorAll(".sub").forEach(s=>{s.hidden=e!=="all"&&k!=="all"&&s.dataset.k!==k})})};
+const buildSub=e=>{const fm=e==="all"?[]:fmtsOf(e);fl2.hidden=fm.length<2;fl2.innerHTML=fm.length<2?"":'<span class="lbl">Dimensions :</span><button class="f" data-k="all" aria-pressed="true">Toutes</button>'+fm.map(g=>`<button class="f" data-k="${g.k}" aria-pressed="false">${g.f}</button>`).join("")};
+fl.addEventListener("click",ev=>{const b=ev.target.closest(".f");if(!b)return;fl.querySelectorAll(".f").forEach(x=>x.setAttribute("aria-pressed",x===b));buildSub(b.dataset.f);showCat(b.dataset.f,"all")});
+fl2.addEventListener("click",ev=>{const b=ev.target.closest(".f");if(!b)return;fl2.querySelectorAll(".f").forEach(x=>x.setAttribute("aria-pressed",x===b));showCat(curE,b.dataset.k)});
 
 /* ───── AMBIANCES : vos photos ─────
    Emplacement : à la racine du site (même niveau que index.html)
