@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calicarreaux – Showroom de carrelage à Meknès</title>
-<meta name="description" content="Calicarreaux, magasin de carrelage et revêtement à Meknès : grès cérame, faïence, effet marbre, carreaux décoratifs. Showroom ouvert du lundi au samedi, de 9h à 19h.">
+<meta name="description" content="Calicarreaux, magasin de carrelage et revêtement à Meknès : grès cérame, faïence, effet marbre, carreaux décoratifs. Showroom ouvert du lundi au samedi, de 9h à 18h.">
 <meta name="theme-color" content="#1B4332">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"Calicarreaux","description":"Magasin de carrelage et revêtement à Meknès","telephone":"+212661210444","address":{"@type":"PostalAddress","addressLocality":"Meknès","addressCountry":"MA"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:00","closes":"19:00"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"Calicarreaux","description":"Magasin de carrelage et revêtement à Meknès","telephone":"+212661210444","address":{"@type":"PostalAddress","addressLocality":"Meknès","addressCountry":"MA"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:00","closes":"18:00"}]}</script>
 <style>
 :root{
   --g9:#1B4332;--g7:#2D6A4F;--g6:#40916C;--stone:#FAF9F6;--line:#D8E2DC;--ink:#18181B;--txt:#3F3F46;--logo-g:#4ADE80;
@@ -69,13 +69,18 @@ nav a.l:hover::after{width:100%}
 .facts span{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(6px)}
 .dot{width:9px;height:9px;border-radius:50%;background:#9CA3AF}
 .dot.on{background:#4ADE80;box-shadow:0 0 0 4px rgba(74,222,128,.3)}
-.mos{display:grid;grid-template-columns:1fr 1fr;gap:12px;transform:rotate(-4deg);max-width:380px;margin-left:auto}
-.mos .sw{aspect-ratio:1;border-radius:6px;box-shadow:0 18px 30px -14px rgba(0,0,0,.55);animation:drop .7s cubic-bezier(.2,.8,.2,1) both}
-.mos .sw:nth-child(2){animation-delay:.12s;margin-top:28px}
-.mos .sw:nth-child(3){animation-delay:.24s}
-.mos .sw:nth-child(4){animation-delay:.36s;margin-top:28px}
-.mos .sw:nth-child(5){animation-delay:.48s}
-.mos .sw:nth-child(6){animation-delay:.6s;margin-top:28px}
+.mos{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(6,1fr);gap:12px;aspect-ratio:460/588;width:100%;max-width:460px;margin-left:auto;transform:rotate(-4deg)}
+.mos .sw{border-radius:6px;box-shadow:0 18px 30px -14px rgba(0,0,0,.55);animation:drop .7s cubic-bezier(.2,.8,.2,1) both}
+.m1{grid-area:1/1/4/3}
+.m2{grid-area:1/3/3/5;animation-delay:.1s}
+.m3{grid-area:3/3/5/4;animation-delay:.2s}
+.m4{grid-area:3/4/5/5;animation-delay:.3s}
+.m5{grid-area:4/1/6/3;animation-delay:.4s}
+.m6{grid-area:5/3/7/4;animation-delay:.5s}
+.m7{grid-area:5/4/7/5;animation-delay:.6s}
+.m8{grid-area:6/1/7/2;animation-delay:.7s}
+.m9{grid-area:6/2/7/3;animation-delay:.8s}
+.sauge{background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.4),transparent 45%),linear-gradient(135deg,#a9c9b6,#6fa68a)}
 @keyframes drop{from{opacity:0;transform:translateY(-26px)}}
 
 /* Atouts */
@@ -89,6 +94,13 @@ nav a.l:hover::after{width:100%}
 .f:hover,.ctb:hover{border-color:var(--g6)}
 .f[aria-pressed=true],.ctb[aria-pressed=true]{background:var(--g9);color:#fff;border-color:var(--g9)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px}
+.grid.slim{grid-template-columns:repeat(auto-fill,minmax(205px,1fr))}
+.fh{display:flex;align-items:center;gap:18px;font-size:clamp(30px,4vw,40px);margin-bottom:22px}
+.fh::after{content:"";flex:1;height:1px;background:var(--line)}
+.fg+.fg{margin-top:56px}
+.card.solo{align-self:start}
+.card.solo .sw{aspect-ratio:1/2}
+.card.solo.sq .sw{aspect-ratio:4/5}
 .card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;animation:fade .4s both}
 .card.hide{display:none}
 @keyframes fade{from{opacity:0;transform:scale(.97)}}
@@ -201,21 +213,22 @@ footer a:hover{color:#fff}
       </div>
       <div class="facts">
         <span><b style="color:#F5B301">★</b> 5,0/5 sur Google</span>
-        <span>Lundi au samedi, 9h à 19h</span>
+        <span>Lundi au samedi, 9h à 18h</span>
         <span><i class="dot" id="dot"></i><span id="st" style="all:unset">Horaires</span></span>
       </div>
     </div>
     <div class="mos" aria-hidden="true">
-      <div class="sw marble"></div><div class="sw zellige"></div><div class="sw ciment"></div>
-      <div class="sw beton"></div><div class="sw bois"></div><div class="sw marbleg"></div>
+      <div class="sw m1 marble"></div><div class="sw m2 zellige"></div><div class="sw m3 ciment"></div>
+      <div class="sw m4 beton"></div><div class="sw m5 bois"></div><div class="sw m6 marbleg"></div>
+      <div class="sw m7 sauge"></div><div class="sw m8 pierre"></div><div class="sw m9 blanc"></div>
     </div>
   </div>
 </section>
 
 <section style="padding-top:20px">
   <div class="wrap why">
-    <div><h3>Un large choix en stock</h3><p>Des formats et des finitions pour chaque pièce, du sol de salon au mur de salle de bain.</p></div>
-    <div><h3>Un showroom à visiter</h3><p>Comparez les teintes et les textures à la lumière du jour avant de choisir.</p></div>
+    <div><h3>Un large choix en stock</h3><p>Des formats différents pour sol, mur, façade et terrasse.</p></div>
+    <div><h3>Un showroom à visiter</h3><p>Venez constater en personne que les carreaux présentés sur le site correspondent bien à ce qui est disponible en réalité.</p></div>
     <div><h3>Des conseils fiables</h3><p>Une équipe qui vous aide à choisir le carreau adapté à votre projet et à votre budget.</p></div>
   </div>
 </section>
@@ -223,13 +236,8 @@ footer a:hover{color:#fff}
 <section class="mint" id="catalogue">
   <div class="wrap">
     <div class="sh"><h2>Notre catalogue</h2><p>Un aperçu de nos familles de carreaux. Les références évoluent selon les arrivages : demandez-nous la disponibilité par WhatsApp.</p></div>
-    <div class="fl" role="group" aria-label="Filtrer par catégorie">
-      <button class="f" data-f="all" aria-pressed="true">Tout</button>
-      <button class="f" data-f="marbre" aria-pressed="false">Effet marbre</button>
-      <button class="f" data-f="beton" aria-pressed="false">Effet béton</button>
-      <button class="f" data-f="pierre" aria-pressed="false">Effet pierre</button>
-    </div>
-    <div class="grid" id="grid"></div>
+    <div class="fl" id="fl" role="group" aria-label="Filtrer par format"></div>
+    <div id="cat"></div>
     <p class="note">Visuels indicatifs. Les couleurs et textures réelles sont à découvrir en magasin.</p>
   </div>
 </section>
@@ -239,7 +247,7 @@ footer a:hover{color:#fff}
     <div class="sh"><h2>Ambiances</h2><p>Douze ambiances pour imaginer vos carreaux, pièce par pièce. Le défilement s’arrête quand vous survolez une carte.</p></div>
     <div class="cl"><button class="ctb" id="pz" aria-pressed="false">Pause</button><button class="ctb" id="sl" aria-pressed="false">Ralentir</button></div>
   </div>
-  <div class="amb-w" id="aw"><div class="track" id="tk"></div></div>
+  <div id="ag"></div>
 </section>
 
 <section class="mint" id="avis">
@@ -265,10 +273,12 @@ footer a:hover{color:#fff}
         <dl>
           <div><dt>Adresse</dt><dd>Meknès, Plus Code VC3J+VX2</dd></div>
           <div><dt>Téléphone</dt><dd><a href="tel:+212661210444">06 61 21 04 44</a></dd></div>
-          <div><dt>Horaires</dt><dd class="hrs"><span>Lundi au samedi</span><span>09:00 – 19:00</span><span>Dimanche</span><span>Fermé</span></dd></div>
+          <div><dt>WhatsApp</dt><dd><a href="https://wa.me/212661210444" target="_blank" rel="noopener">06 61 21 04 44</a> et <a href="https://wa.me/212661644575" target="_blank" rel="noopener">06 61 64 45 75</a></dd></div>
+          <div><dt>Horaires</dt><dd class="hrs"><span>Lundi au samedi</span><span>09:00 – 18:00</span><span>Dimanche</span><span>Fermé</span></dd></div>
         </dl>
         <div class="cta" style="margin-top:0">
-          <a class="btn btn-g" href="https://wa.me/212661210444" target="_blank" rel="noopener"><svg class="i"><use href="#wa"/></svg>WhatsApp</a>
+          <a class="btn btn-g" href="https://wa.me/212661210444" target="_blank" rel="noopener" aria-label="WhatsApp 06 61 21 04 44"><svg class="i"><use href="#wa"/></svg>WhatsApp 1</a>
+          <a class="btn btn-g" href="https://wa.me/212661644575" target="_blank" rel="noopener" aria-label="WhatsApp 06 61 64 45 75"><svg class="i"><use href="#wa"/></svg>WhatsApp 2</a>
           <a class="btn btn-w" style="border-color:var(--g9)" href="tel:+212661210444">Appeler</a>
           <a class="btn btn-w" style="border-color:var(--g9)" href="https://www.google.com/maps/dir/?api=1&destination=VC3J%2BVX2%20Mekn%C3%A8s" target="_blank" rel="noopener">Itinéraire</a>
         </div>
@@ -295,6 +305,7 @@ const lc=t=>t.charAt(0).toLowerCase()+t.slice(1);
 /* Photo introuvable : on garde le motif de carreau et on affiche un message propre, sans toucher à la mise en page */
 function imgFail(img){
   const box=img.parentElement;
+  if(img.dataset.quiet){img.remove();return}
   if(!box||box.querySelector(".ph-msg"))return;
   const m=document.createElement("div");
   m.className="ph-msg";
@@ -305,66 +316,96 @@ function imgFail(img){
 }
 /* ───── CATALOGUE : vos photos ─────
    Emplacement : à la racine du site (même niveau que index.html)
-   → Sur chaque ligne, remplacez la valeur de  i:"…"  par le NOM EXACT de votre fichier
-     (majuscules, espaces et extension .jpeg / .jpg / .png compris).
-     Exemple : i:"AQUA 120x120 Turkey.jpeg"
+   → i:"…"  = NOM EXACT de votre fichier (majuscules, espaces et extension .jpeg / .jpg / .png compris).
+   → f:"…"  = format / dimension (ex. 120x120, 120x60, 40x40) : chaque format a automatiquement sa propre rubrique.
+   → solo:1 = photo affichée seule, sans nom ni texte (il suffit de donner f, solo et i).
    Espaces et accents sont gérés automatiquement (encodeURI) : n’écrivez pas %20. */
 const P=[
- {n:"AQUA 120x120 Turkey",c:"marbre",t:"Effet marbre, poli",m:"Fond blanc lumineux et fines veines brun-gris. Origine : Turquie.",k:"marble",i:"AQUA 120x120 Turkey.jpeg"},  // ← nom exact du fichier
- {n:"MISHA BEIGE 120x120 Turkey",c:"beton",t:"Effet béton",m:"Teinte claire nuancée, aspect béton. Origine : Turquie.",k:"pierre",i:"MISHA BEIGE 120x120 Turkey.jpeg"},  // ← nom exact du fichier
- {n:"MISHA GREY 120x120 turkey",c:"beton",t:"Effet béton, mat",m:"Gris clair nuancé, fini mat. Origine : Turquie.",k:"beton",i:"MISHA GREY 120x120 turkey.jpeg"},  // ← nom exact du fichier
- {n:"NICE GREY 120x120 Turkey",c:"beton",t:"Effet béton, mat",m:"Gris clair presque uni, fini mat. Origine : Turquie.",k:"beton",i:"NICE GREY 120x120 Turkey.jpeg"},  // ← nom exact du fichier
- {n:"NICE IVORY MAT 120x120 Turkey",c:"beton",t:"Effet béton, mat",m:"Ivoire clair presque uni, fini mat. Origine : Turquie.",k:"blanc",i:"NICE IVORY MAT 120x120 Turkey.jpeg"},  // ← nom exact du fichier
- {n:"TRAVERTINO 120x120 Turkey",c:"pierre",t:"Effet travertin, mat",m:"Veinage vertical naturel en tons clairs. Origine : Turquie.",k:"pierre",i:"TRAVERTINO 120x120 Turkey.jpeg"},  // ← nom exact du fichier
- {n:"TURIN BRILLIANT 60x120 ESP",c:"marbre",t:"Effet marbre, brillant",m:"Fond crème et fines veines. Origine : Espagne.",k:"marble",i:"TURIN BRILLIANT 60x120 ESP.jpeg"}  // ← nom exact du fichier
+ {n:"AQUA 120x120 Turkey",f:"120x120",c:"marbre",t:"Effet marbre, poli",m:"Fond blanc lumineux et fines veines brun-gris. Origine : Turquie.",k:"marble",i:"AQUA 120x120 Turkey.jpeg"},  // ← nom exact du fichier
+ {n:"MISHA BEIGE 120x120 Turkey",f:"120x120",c:"beton",t:"Effet béton",m:"Teinte claire nuancée, aspect béton. Origine : Turquie.",k:"pierre",i:"MISHA BEIGE 120x120 Turkey.jpeg"},  // ← nom exact du fichier
+ {n:"MISHA GREY 120x120 turkey",f:"120x120",c:"beton",t:"Effet béton, mat",m:"Gris clair nuancé, fini mat. Origine : Turquie.",k:"beton",i:"MISHA GREY 120x120 turkey.jpeg"},  // ← nom exact du fichier
+ {n:"NICE GREY 120x120 Turkey",f:"120x120",c:"beton",t:"Effet béton, mat",m:"Gris clair presque uni, fini mat. Origine : Turquie.",k:"beton",i:"NICE GREY 120x120 Turkey.jpeg"},  // ← nom exact du fichier
+ {n:"NICE IVORY MAT 120x120 Turkey",f:"120x120",c:"beton",t:"Effet béton, mat",m:"Ivoire clair presque uni, fini mat. Origine : Turquie.",k:"blanc",i:"NICE IVORY MAT 120x120 Turkey.jpeg"},  // ← nom exact du fichier
+ {n:"TRAVERTINO 120x120 Turkey",f:"120x120",c:"pierre",t:"Effet travertin, mat",m:"Veinage vertical naturel en tons clairs. Origine : Turquie.",k:"pierre",i:"TRAVERTINO 120x120 Turkey.jpeg"},  // ← nom exact du fichier
+ {n:"TURIN BRILLIANT 60x120 ESP",f:"120x60",c:"marbre",t:"Effet marbre, brillant",m:"Fond crème et fines veines. Origine : Espagne.",k:"marble",i:"TURIN BRILLIANT 60x120 ESP.jpeg"},  // ← nom exact du fichier
+ {f:"120x60",solo:1,i:"WhatsApp Image 2026-12-10 at 22.30.37.jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"120x60",solo:1,i:"WhatsApp Image 2026-12-10 at 22.30.41.jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"120x60",solo:1,i:"WhatsApp Image 2026-12-10 at 22.30.49.jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"120x60",solo:1,i:"WhatsApp Image 2026-12-10 at 22.30.49 (1).jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"120x60",solo:1,i:"WhatsApp Image 2026-12-10 at 22.30.50.jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"120x60",solo:1,i:"WhatsApp Image 2026-12-10 at 22.30.50 (1).jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"120x60",solo:1,i:"WhatsApp Image 2026-12-10 at 22.30.50 (2).jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"120x60",solo:1,i:"WhatsApp Image 2026-12-10 at 22.30.50 (3).jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"120x60",solo:1,i:"WhatsApp Image 2026-12-10 at 22.30.50 (4).jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"120x60",solo:1,i:"WhatsApp Image 2026-12-10 at 22.30.51.jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"40x40",solo:1,i:"WhatsApp Image 2026-12-10 at 22.31.12.jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"40x40",solo:1,i:"WhatsApp Image 2026-12-10 at 22.31.13.jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"40x40",solo:1,i:"WhatsApp Image 2026-12-10 at 22.31.14.jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"40x40",solo:1,i:"WhatsApp Image 2026-12-10 at 22.31.21.jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"40x40",solo:1,i:"WhatsApp Image 2026-12-10 at 22.31.21 (1).jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"40x40",solo:1,i:"WhatsApp Image 2026-12-10 at 22.31.25.jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"40x40",solo:1,i:"WhatsApp Image 2026-12-10 at 22.31.26.jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"40x40",solo:1,i:"WhatsApp Image 2026-12-10 at 22.31.26 (1).jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"40x40",solo:1,i:"WhatsApp Image 2026-12-10 at 22.31.26 (2).jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"40x40",solo:1,i:"WhatsApp Image 2026-12-10 at 22.31.26 (3).jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"40x40",solo:1,i:"WhatsApp Image 2026-12-10 at 22.31.26 (4).jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"40x40",solo:1,i:"WhatsApp Image 2026-12-10 at 22.31.28.jpeg"}  // ← nom exact du fichier (photo seule)
 ];
-const grid=document.getElementById("grid");
-grid.innerHTML=P.map(p=>`<article class="card" data-c="${p.c}"><div class="sw ${p.k}"><img src="${encodeURI(p.i)}" alt="Carrelage ${p.n} : ${lc(p.t)}" data-name="${p.n}" loading="lazy" decoding="async" onerror="imgFail(this)"></div><div class="b"><span class="tag">${p.t}</span><h3>${p.n}</h3><p class="meta">${p.m}</p><a class="ask" href="${WA}?text=${encodeURIComponent("Bonjour Calicarreaux, je souhaite des informations sur : "+p.n)}" target="_blank" rel="noopener">Demander sur WhatsApp</a></div></article>`).join("");
-document.querySelectorAll(".f").forEach(b=>b.addEventListener("click",()=>{
-  document.querySelectorAll(".f").forEach(x=>x.setAttribute("aria-pressed",x===b));
-  const f=b.dataset.f;
-  grid.querySelectorAll(".card").forEach(c=>{
-    const show=f==="all"||c.dataset.c.split(" ").includes(f);
-    c.classList.toggle("hide",!show);
-    if(show){c.style.animation="none";c.offsetHeight;c.style.animation=""}
-  });
+const fk=f=>f.toLowerCase().replace(/\s/g,"").split("x").map(Number).sort((a,b)=>a-b).join("x");
+const area=f=>f.toLowerCase().split("x").reduce((a,b)=>a*b,1);
+const byFormat=list=>{const g={};list.forEach(x=>{const k=fk(x.f);(g[k]=g[k]||{k:k,f:x.f,items:[]}).items.push(x)});return Object.values(g).sort((a,b)=>area(b.f)-area(a.f))};
+const cardP=p=>p.solo
+ ?`<article class="card solo${p.f.toLowerCase().split("x")[0]===p.f.toLowerCase().split("x")[1]?" sq":""}"><div class="sw pierre"><img src="${encodeURI(p.i)}" alt="Carrelage ${p.f} en showroom" data-quiet="1" loading="lazy" decoding="async" onerror="imgFail(this)"></div></article>`
+ :`<article class="card"><div class="sw ${p.k}"><img src="${encodeURI(p.i)}" alt="Carrelage ${p.n} : ${lc(p.t)}" data-name="${p.n}" loading="lazy" decoding="async" onerror="imgFail(this)"></div><div class="b"><span class="tag">${p.t}</span><h3>${p.n}</h3><p class="meta">${p.m}</p><a class="ask" href="${WA}?text=${encodeURIComponent("Bonjour Calicarreaux, je souhaite des informations sur : "+p.n)}" target="_blank" rel="noopener">Demander sur WhatsApp</a></div></article>`;
+const cat=document.getElementById("cat"),fl=document.getElementById("fl"),PG=byFormat(P);
+cat.innerHTML=PG.map(g=>`<div class="fg" data-k="${g.k}"><h3 class="fh">Format ${g.f}</h3><div class="grid${g.items.some(x=>x.solo)?" slim":""}">${g.items.map(cardP).join("")}</div></div>`).join("");
+fl.innerHTML='<button class="f" data-f="all" aria-pressed="true">Tout</button>'+PG.map(g=>`<button class="f" data-f="${g.k}" aria-pressed="false">${g.f}</button>`).join("");
+fl.querySelectorAll(".f").forEach(b=>b.addEventListener("click",()=>{
+  fl.querySelectorAll(".f").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  cat.querySelectorAll(".fg").forEach(g=>{g.hidden=!(b.dataset.f==="all"||g.dataset.k===b.dataset.f)});
 }));
 
 /* ───── AMBIANCES : vos photos ─────
    Emplacement : à la racine du site (même niveau que index.html)
-   → Sur chaque ligne, remplacez la valeur de  i:"…"  par le NOM EXACT de votre fichier
-     (majuscules, espaces et extension .jpeg / .jpg / .png compris).
-     Exemple : i:"ANITA 25x75 amb.jpeg"   (le nom affiché reste celui de  n:"…") */
+   → i:"…"  = NOM EXACT de votre fichier (majuscules, espaces et extension .jpeg / .jpg / .png compris).
+   → f:"…"  = dimension (ex. 25x75, 30x60) : chaque dimension a automatiquement sa propre rangée.
+     (25x75 et 75x25 sont regroupés ensemble). Le nom affiché est celui de  n:"…". */
 const A=[
- {n:"ANITA 25x75",t:"Effet marbre blanc, veines grises",d:"Salle de bain lumineuse, avec pièce décor en relief.",k:"marble",i:"ANITA 25x75 amb.jpeg"},  // ← nom exact du fichier
- {n:"AREA 25x75",t:"Effet marbre blanc, fines veines",d:"Une salle de bain claire autour de la baignoire, avec décor en relief.",k:"marble",i:"AREA 25x75 amb.jpeg"},  // ← nom exact du fichier
- {n:"BLAN MAT 25x75",t:"Blanc mat uni",d:"Un blanc sobre qui met en valeur le mobilier, avec décor en relief.",k:"blanc",i:"BLAN MAT 25x75 amb.jpeg"},  // ← nom exact du fichier
- {n:"CHELSEA 25x75",t:"Beige clair et gris, aspect béton",d:"Deux teintes assorties et un décor en relief pour une salle de bain moderne.",k:"beton",i:"CHELSEA 25x75 amb.jpeg"},  // ← nom exact du fichier
- {n:"LUNA 25x75",t:"Crème clair, mat",d:"Une teinte douce pour une salle de bain apaisante, avec décor en relief.",k:"pierre",i:"LUNA 25x75 amb.jpeg"},  // ← nom exact du fichier
- {n:"MARBELLA 25x75",t:"Crème lumineux",d:"Une ambiance de cuisine chaleureuse, avec pièce décor en relief.",k:"pierre",i:"MARBELLA 25x75 amb.jpeg"},  // ← nom exact du fichier
- {n:"MONACO 25x75",t:"Effet marbre blanc, veines dorées",d:"Un veinage doré élégant pour une salle de bain de caractère.",k:"marble",i:"MONACO 25x75 amb.jpeg"},  // ← nom exact du fichier
- {n:"NATHALI 25x75",t:"Effet marbre blanc, veines dorées et bleutées",d:"Un marbre raffiné pour la douche et l’espace vasque.",k:"marble",i:"NATHALI 25x75 amb.jpeg"},  // ← nom exact du fichier
- {n:"PARGAS 25x75",t:"Effet marbre crème et noir, veines dorées",d:"Deux teintes assorties : crème veiné d’or et noir intense.",k:"pierre",i:"PARGAS 25x75 amb.jpeg"},  // ← nom exact du fichier
- {n:"RIVER 25x75",t:"Beige clair et gris, aspect béton",d:"Un décor graphique en relief pour une salle de bain contemporaine.",k:"beton",i:"RIVER 25x75 amb.jpeg"},  // ← nom exact du fichier
- {n:"SELECTA 25x75",t:"Tons neutres, du clair au gris",d:"Une palette sobre pour une salle de bain épurée, avec décor en relief.",k:"beton",i:"SELECTA 25x75 amb.jpeg"},  // ← nom exact du fichier
- {n:"TRAVERTIN BEIGE 25x75",t:"Effet travertin beige",d:"Un aspect pierre naturelle pour une salle de bain chaleureuse.",k:"pierre",i:"TRAVERTIN BEIGE 25x75 amb.jpeg"}  // ← nom exact du fichier
+ {n:"ANITA 25x75",f:"25x75",t:"Effet marbre blanc, veines grises",d:"Salle de bain lumineuse, avec pièce décor en relief.",k:"marble",i:"ANITA 25x75 amb.jpeg"},  // ← nom exact du fichier
+ {n:"AREA 25x75",f:"25x75",t:"Effet marbre blanc, fines veines",d:"Une salle de bain claire autour de la baignoire, avec décor en relief.",k:"marble",i:"AREA 25x75 amb.jpeg"},  // ← nom exact du fichier
+ {n:"BLAN MAT 25x75",f:"25x75",t:"Blanc mat uni",d:"Un blanc sobre qui met en valeur le mobilier, avec décor en relief.",k:"blanc",i:"BLAN MAT 25x75 amb.jpeg"},  // ← nom exact du fichier
+ {n:"CHELSEA 25x75",f:"25x75",t:"Beige clair et gris, aspect béton",d:"Deux teintes assorties et un décor en relief pour une salle de bain moderne.",k:"beton",i:"CHELSEA 25x75 amb.jpeg"},  // ← nom exact du fichier
+ {n:"LUNA 25x75",f:"25x75",t:"Crème clair, mat",d:"Une teinte douce pour une salle de bain apaisante, avec décor en relief.",k:"pierre",i:"LUNA 25x75 amb.jpeg"},  // ← nom exact du fichier
+ {n:"MARBELLA 25x75",f:"25x75",t:"Crème lumineux",d:"Une ambiance de cuisine chaleureuse, avec pièce décor en relief.",k:"pierre",i:"MARBELLA 25x75 amb.jpeg"},  // ← nom exact du fichier
+ {n:"MONACO 25x75",f:"25x75",t:"Effet marbre blanc, veines dorées",d:"Un veinage doré élégant pour une salle de bain de caractère.",k:"marble",i:"MONACO 25x75 amb.jpeg"},  // ← nom exact du fichier
+ {n:"NATHALI 25x75",f:"25x75",t:"Effet marbre blanc, veines dorées et bleutées",d:"Un marbre raffiné pour la douche et l’espace vasque.",k:"marble",i:"NATHALI 25x75 amb.jpeg"},  // ← nom exact du fichier
+ {n:"PARGAS 25x75",f:"25x75",t:"Effet marbre crème et noir, veines dorées",d:"Deux teintes assorties : crème veiné d’or et noir intense.",k:"pierre",i:"PARGAS 25x75 amb.jpeg"},  // ← nom exact du fichier
+ {n:"RIVER 25x75",f:"25x75",t:"Beige clair et gris, aspect béton",d:"Un décor graphique en relief pour une salle de bain contemporaine.",k:"beton",i:"RIVER 25x75 amb.jpeg"},  // ← nom exact du fichier
+ {n:"SELECTA 25x75",f:"25x75",t:"Tons neutres, du clair au gris",d:"Une palette sobre pour une salle de bain épurée, avec décor en relief.",k:"beton",i:"SELECTA 25x75 amb.jpeg"},  // ← nom exact du fichier
+ {n:"TRAVERTIN BEIGE 25x75",f:"25x75",t:"Effet travertin beige",d:"Un aspect pierre naturelle pour une salle de bain chaleureuse.",k:"pierre",i:"TRAVERTIN BEIGE 25x75 amb.jpeg"}  // ← nom exact du fichier
 ];
-const tk=document.getElementById("tk"),aw=document.getElementById("aw"),pz=document.getElementById("pz"),sl=document.getElementById("sl");
+const ag=document.getElementById("ag"),pz=document.getElementById("pz"),sl=document.getElementById("sl");
 const card=a=>`<article class="amb"><div class="ph sw ${a.k}"><img src="${encodeURI(a.i)}" alt="Carrelage ${a.n} : ${lc(a.t)}" data-name="${a.n}" loading="lazy" decoding="async" onerror="imgFail(this)"></div><div class="b"><span class="tag">${a.t}</span><h3>${a.n}</h3><p class="meta">${a.d}</p><a class="btn btn-g btn-s" href="${WA}?text=${encodeURIComponent("Bonjour Calicarreaux, l’ambiance « "+a.n+" » m’intéresse. Pouvez-vous me conseiller ?")}" target="_blank" rel="noopener"><svg class="i"><use href="#wa"/></svg>Demander sur WhatsApp</a></div></article>`;
-tk.innerHTML=A.map(card).join("")+A.map(card).join("");
-[...tk.children].slice(A.length).forEach(c=>{c.setAttribute("aria-hidden","true");c.querySelectorAll("a").forEach(a=>a.tabIndex=-1)});
-const anim=tk.animate([{transform:"translateX(0)"},{transform:"translateX(-50%)"}],{duration:120000,iterations:Infinity});
-let user=false,hover=false,slow=false,tt;
-const apply=()=>(user||hover)?anim.pause():anim.play();
-pz.addEventListener("click",()=>{user=!user;pz.setAttribute("aria-pressed",user);pz.textContent=user?"Reprendre":"Pause";apply()});
-sl.addEventListener("click",()=>{slow=!slow;sl.setAttribute("aria-pressed",slow);sl.textContent=slow?"Vitesse normale":"Ralentir";anim.updatePlaybackRate(slow?.4:1)});
-aw.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"){hover=true;apply()}});
-aw.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse"){hover=false;apply()}});
-aw.addEventListener("focusin",()=>{hover=true;apply()});
-aw.addEventListener("focusout",()=>{hover=false;apply()});
-aw.addEventListener("touchstart",()=>{clearTimeout(tt);hover=true;apply()},{passive:true});
-["touchend","touchcancel"].forEach(t=>aw.addEventListener(t,()=>{tt=setTimeout(()=>{hover=false;apply()},1800)},{passive:true}));
-if(matchMedia("(prefers-reduced-motion:reduce)").matches){user=true;pz.textContent="Reprendre";pz.setAttribute("aria-pressed",true);aw.style.overflowX="auto";apply()}
+const AG=byFormat(A);
+ag.innerHTML=AG.map(g=>{const m=g.items.length,r=Math.max(1,Math.ceil(2600/(m*332))),half=Array.from({length:r},()=>g.items.map(card).join("")).join("");
+  return `<div class="fg"><div class="wrap"><h3 class="fh">Format ${g.f}</h3></div><div class="amb-w" data-m="${m}" data-n="${m*r}"><div class="track">${half+half}</div></div></div>`}).join("");
+let user=false,slow=false;
+const rows=[...ag.querySelectorAll(".amb-w")].map(aw=>{
+  const tk=aw.firstElementChild,m=+aw.dataset.m,n=+aw.dataset.n;
+  [...tk.children].slice(m).forEach(c=>{c.setAttribute("aria-hidden","true");c.querySelectorAll("a").forEach(a=>a.tabIndex=-1)});
+  const s={aw:aw,hover:false,tt:0,anim:tk.animate([{transform:"translateX(0)"},{transform:"translateX(-50%)"}],{duration:n*10000,iterations:Infinity})};
+  s.apply=()=>(user||s.hover)?s.anim.pause():s.anim.play();
+  aw.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"){s.hover=true;s.apply()}});
+  aw.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse"){s.hover=false;s.apply()}});
+  aw.addEventListener("focusin",()=>{s.hover=true;s.apply()});
+  aw.addEventListener("focusout",()=>{s.hover=false;s.apply()});
+  aw.addEventListener("touchstart",()=>{clearTimeout(s.tt);s.hover=true;s.apply()},{passive:true});
+  ["touchend","touchcancel"].forEach(t=>aw.addEventListener(t,()=>{s.tt=setTimeout(()=>{s.hover=false;s.apply()},1800)},{passive:true}));
+  return s});
+const applyAll=()=>rows.forEach(s=>s.apply());
+pz.addEventListener("click",()=>{user=!user;pz.setAttribute("aria-pressed",user);pz.textContent=user?"Reprendre":"Pause";applyAll()});
+sl.addEventListener("click",()=>{slow=!slow;sl.setAttribute("aria-pressed",slow);sl.textContent=slow?"Vitesse normale":"Ralentir";rows.forEach(s=>s.anim.updatePlaybackRate(slow?.4:1))});
+if(matchMedia("(prefers-reduced-motion:reduce)").matches){user=true;pz.textContent="Reprendre";pz.setAttribute("aria-pressed",true);rows.forEach(s=>s.aw.style.overflowX="auto");applyAll()}
 
 const hd=document.getElementById("hd"),nav=document.getElementById("nav"),bg=document.getElementById("bg");
 const sync=()=>hd.classList.toggle("solid",scrollY>40||nav.classList.contains("open"));
@@ -377,9 +418,9 @@ try{
   const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Casablanca",weekday:"short",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date());
   const g=t=>parts.find(p=>p.type===t).value;
   const d=g("weekday"),h=(+g("hour")%24)+(+g("minute"))/60;
-  const open=d!=="Sun"&&h>=9&&h<19;
+  const open=d!=="Sun"&&h>=9&&h<18;
   const st=document.getElementById("st");
-  if(open){st.textContent="Ouvert, jusqu’à 19h00";document.getElementById("dot").classList.add("on")}
+  if(open){st.textContent="Ouvert, jusqu’à 18h00";document.getElementById("dot").classList.add("on")}
   else st.parentElement.style.display="none";
 }catch(e){document.getElementById("st").textContent="Lundi au samedi"}
 document.getElementById("yr").textContent=new Date().getFullYear();
