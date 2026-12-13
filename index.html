@@ -99,6 +99,24 @@ section{padding:92px 0}
 .why h3{font-size:30px;margin-bottom:6px}
 
 /* Catalogue */
+/* Formats des carreaux */
+.fmts{padding:76px 0 56px;background:#fff}
+.fm-t{text-align:center;font-size:clamp(30px,4.4vw,48px);color:var(--g9)}
+.fm-s{text-align:center;margin-top:10px;font-size:clamp(15px,1.6vw,18px);color:var(--txt)}
+.fm-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:14px;margin-top:36px}
+.fm-c{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:14px;padding:20px 8px 16px;background:#fff;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;font:700 15px 'Plus Jakarta Sans',sans-serif;color:var(--g9);transition:transform .2s,border-color .2s,background .2s,color .2s,box-shadow .2s}
+.fm-c .ic{display:flex;align-items:center;justify-content:center;width:64px;height:64px}
+.fm-c .ic i{display:block;border:2px solid var(--g7);border-radius:3px;background:linear-gradient(rgba(255,255,255,.6) 1px,transparent 1px) 0 0/50% 50%,linear-gradient(90deg,rgba(255,255,255,.6) 1px,transparent 1px) 0 0/50% 50%,linear-gradient(135deg,#C9E2B3,var(--g6))}
+.fm-c:hover{transform:translateY(-3px);border-color:var(--g6);box-shadow:0 12px 24px -16px rgba(27,67,50,.5)}
+.fm-c[aria-pressed=true]{background:var(--g9);color:#fff;border-color:var(--g9)}
+.fm-c[aria-pressed=true] .ic i{border-color:#fff}
+.fm-n{text-align:center;margin:-14px 0 22px;font-size:15px;color:var(--txt)}
+.fm-n[hidden]{display:none}
+@media(max-width:1000px){.fm-grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:600px){.fm-grid{grid-template-columns:repeat(2,1fr);gap:10px}}
+/* Titre du catalogue */
+.cat-h{max-width:none;text-align:center;margin-bottom:28px}
+.cat-h h2{font-size:clamp(24px,3vw,32px)}
 .fl{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}
 .f,.ctb{padding:10px 20px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font:600 14px 'Plus Jakarta Sans',sans-serif;color:var(--g9);cursor:pointer;transition:background .2s,color .2s}
 .f:hover,.ctb:hover{border-color:var(--g6)}
@@ -108,14 +126,12 @@ section{padding:92px 0}
 .fh::after{content:"";flex:1;height:1px;background:var(--line)}
 .fg+.fg{margin-top:56px}
 .card.solo{align-self:start}
-.cat-banner{padding:76px 0 0;background:#fff}
-.cb-t{text-align:center;font-size:clamp(44px,7vw,84px);font-weight:600;letter-spacing:.16em;padding-left:.16em;line-height:1;color:var(--g9)}
-.cb-band{margin-top:26px;padding:30px 4%;text-align:center;color:#fff;
-  background:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(100deg,#1B4332,#4E7A34)}
-@media(max-width:380px){.cb-t{font-size:38px;letter-spacing:.1em;padding-left:.1em}}
-.cb-band p{max-width:880px;margin:0 auto;font-size:clamp(16px,1.9vw,20px);font-weight:500;line-height:1.55}
-.mg{columns:5 150px;column-gap:16px}
-.mg .card{display:block;width:100%;margin:0 0 16px;break-inside:avoid;-webkit-column-break-inside:avoid}
+.mg{display:grid;grid-template-columns:repeat(30,1fr);gap:16px;align-items:start}
+.mg .card{display:block;width:100%;margin:0;min-width:0;grid-column-end:span 5}
+.mg .card.per5{grid-column-end:span 6}
+.mg .card.first{grid-column-start:1}
+@media(max-width:1000px){.mg{grid-template-columns:repeat(12,1fr)}.mg .card,.mg .card.per5{grid-column-end:span 4}}
+@media(max-width:600px){.mg{gap:12px}.mg .card,.mg .card.per5{grid-column-end:span 6}}
 .card.solo .sw{aspect-ratio:1/2}
 .card.sq .sw{aspect-ratio:1/1}
 .card.solo.fmt-30x60 .sw{aspect-ratio:16/9}
@@ -260,15 +276,19 @@ footer a:hover{color:#fff}
   </div>
 </section>
 
-<section class="cat-banner" id="catalogue" aria-labelledby="cb-titre">
-  <div class="wrap"><h2 class="cb-t" id="cb-titre">CARRELAGE</h2></div>
-  <div class="cb-band"><p>Découvrez les collections de carrelage fournies : effets marbre, pierre, béton, métal, bois, formats modernes et finitions mates ou brillantes.</p></div>
+<section class="fmts" id="catalogue" aria-labelledby="fm-titre">
+  <div class="wrap">
+    <h2 class="fm-t" id="fm-titre">Formats des carreaux</h2>
+    <p class="fm-s">Toutes nos dimensions disponibles</p>
+    <div class="fm-grid" id="fm" role="group" aria-label="Choisir un format"></div>
+  </div>
 </section>
 
 <section class="mint" id="catalogue-liste">
   <div class="wrap">
-    <div class="sh"><h2>Notre catalogue</h2><p>Un aperçu de nos familles de carreaux. Les références évoluent selon les arrivages : demandez-nous la disponibilité par WhatsApp.</p></div>
+    <div class="sh cat-h"><h2>Catalogue</h2></div>
     <div class="fl" id="fl" role="group" aria-label="Filtrer par format"></div>
+    <p class="fm-n" id="fm-note" role="status" hidden></p>
     <div class="mg" id="cat"></div>
     <p class="note">Visuels indicatifs. Les couleurs et textures réelles sont à découvrir en magasin.</p>
   </div>
@@ -368,7 +388,8 @@ const P=[
  {f:"30x60",solo:1,i:"WhatsApp Image 2026-12-13 at 16.20.42.jpeg"},  // ← nom exact du fichier (photo seule)
  {f:"30x60",solo:1,i:"WhatsApp Image 2026-12-13 at 16.20.42 (1).jpeg"},  // ← nom exact du fichier (photo seule)
  {f:"30x60",solo:1,i:"WhatsApp Image 2026-12-13 at 16.20.41.jpeg"},  // ← nom exact du fichier (photo seule)
- {f:"30x60",solo:1,i:"WhatsApp Image 2026-12-13 at 16.20.40.jpeg"}  // ← nom exact du fichier (photo seule)
+ {f:"30x60",solo:1,i:"WhatsApp Image 2026-12-13 at 16.20.40.jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"30x60",solo:1,i:"WhatsApp Image 2026-12-13 at 17.02.52.jpeg"}  // ← nom exact du fichier (photo seule)
 ];
 const fk=f=>f.toLowerCase().replace(/\s/g,"").split("x").map(Number).sort((a,b)=>a-b).join("x");
 const area=f=>f.toLowerCase().split("x").reduce((a,b)=>a*b,1);
@@ -377,11 +398,24 @@ const cardP=p=>p.solo
  ?`<article class="card solo${p.f.toLowerCase().split("x")[0]===p.f.toLowerCase().split("x")[1]?" sq":""}"><div class="sw pierre"><img src="${encodeURI(p.i)}" alt="Carrelage ${p.f} en showroom" data-quiet="1" loading="lazy" decoding="async" onerror="imgFail(this)"></div></article>`
  :`<article class="card${p.f.toLowerCase().split("x")[0]===p.f.toLowerCase().split("x")[1]?" sq":""}"><div class="sw ${p.k}"><img src="${encodeURI(p.i)}" alt="Carrelage ${p.n} : ${lc(p.t)}" data-name="${p.n}" loading="lazy" decoding="async" onerror="imgFail(this)"></div><div class="b"><span class="tag">${p.t}</span><h3>${p.n}</h3><p class="meta">${p.m}</p><a class="ask" href="${WA}?text=${encodeURIComponent("Bonjour Calicarreaux, je souhaite des informations sur : "+p.n)}" target="_blank" rel="noopener">Demander sur WhatsApp</a></div></article>`;
 const cat=document.getElementById("cat"),fl=document.getElementById("fl"),FG=byFormat(P);
-cat.innerHTML=P.slice().sort((a,b)=>area(b.f)-area(a.f)).map(p=>{const k=fk(p.f);return cardP(p).replace('class="',`data-k="${k}" data-format="${k}" class="fmt-${k} `)}).join("");
+const PER5=["30x90","30x60","25x50","20x60"],seen={};   // 5 photos par ligne ; tous les autres formats : 6 par ligne
+cat.innerHTML=P.slice().sort((a,b)=>area(b.f)-area(a.f)).map(p=>{const k=fk(p.f),first=!seen[k];seen[k]=1;return cardP(p).replace('class="',`data-k="${k}" data-format="${k}" class="fmt-${k} ${PER5.includes(k)?"per5 ":"per6 "}${first?"first ":""}`)}).join("");
 fl.innerHTML='<button class="f" data-f="all" aria-pressed="true">Tout</button>'+FG.map(g=>`<button class="f" data-f="${g.k}" aria-pressed="false">${g.f}</button>`).join("");
+const FM=["120x120","60x120","80x80","30x90","60x60","20x120","25x75","50x50","30x60","45x45","25x50","40x40","20x60","35x35"],
+  fm=document.getElementById("fm"),fmNote=document.getElementById("fm-note");
+fm.innerHTML=FM.map(f=>{const [w,h]=f.split("x").map(Number),m=Math.max(w,h),k=fk(f);
+  return `<button type="button" class="fm-c" data-f="${k}" aria-pressed="false"><span class="ic"><i style="width:${Math.round(w/m*56)}px;height:${Math.round(h/m*56)}px"></i></span>${f} cm</button>`}).join("");
+const syncFm=k=>fm.querySelectorAll(".fm-c").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f===k));
 fl.addEventListener("click",ev=>{const b=ev.target.closest(".f");if(!b)return;
   fl.querySelectorAll(".f").forEach(x=>x.setAttribute("aria-pressed",x===b));
   cat.querySelectorAll(".card").forEach(c=>c.classList.toggle("hide",!(b.dataset.f==="all"||c.classList.contains("fmt-"+b.dataset.f))));
+  syncFm(b.dataset.f);fmNote.hidden=true;
+});
+fm.addEventListener("click",ev=>{const c=ev.target.closest(".fm-c");if(!c)return;
+  const k=c.dataset.f,b=fl.querySelector('.f[data-f="'+k+'"]');
+  if(b){b.click()}else{fl.querySelector('.f[data-f="all"]').click();syncFm(k);
+    fmNote.textContent="Le format "+c.textContent.trim()+" est disponible : demandez-nous les références et les photos par WhatsApp.";fmNote.hidden=false}
+  document.getElementById("catalogue-liste").scrollIntoView({behavior:"smooth",block:"start"});
 });
 
 /* ───── AMBIANCES : vos photos ─────
