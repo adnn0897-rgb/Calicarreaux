@@ -456,7 +456,7 @@ const cat=document.getElementById("cat"),fl=document.getElementById("fl"),FG=byF
 const PER5=["30x90","30x60","25x50","20x60","60x120","25x90"],seen={};   // 5 photos par ligne ; tous les autres formats : 6 par ligne
 cat.innerHTML=P.slice().sort((a,b)=>area(b.f)-area(a.f)).map(p=>{const k=fk(p.f),first=!seen[k];seen[k]=1;return cardP(p).replace('class="',`data-k="${k}" data-format="${k}" class="fmt-${k} ${PER5.includes(k)?"per5 ":"per6 "}${first?"first ":""}`)}).join("");
 fl.innerHTML='<button class="f" data-f="all" aria-pressed="true">Tout</button>'+FG.map(g=>`<button class="f" data-f="${g.k}" aria-pressed="false">${g.f}</button>`).join("");
-const FM=FG.map(g=>g.f),   // uniquement les formats présents dans le catalogue (ceux des filtres)
+const FM=[...FG.map(g=>g.f),"25x75"].filter((f,i,a)=>a.findIndex(x=>fk(x)===fk(f))===i).sort((a,b)=>area(b)-area(a)),   // formats du catalogue (filtres) + 25x75
   fm=document.getElementById("fm"),fmNote=document.getElementById("fm-note");
 fm.innerHTML=FM.map(f=>{const [w,h]=f.split("x").map(Number),m=Math.max(w,h),k=fk(f);
   return `<button type="button" class="fm-c" data-f="${k}" aria-pressed="false"><span class="ic"><i style="width:${Math.round(w/m*56)}px;height:${Math.round(h/m*56)}px"></i></span>${f} cm</button>`}).join("");
@@ -467,7 +467,8 @@ fl.addEventListener("click",ev=>{const b=ev.target.closest(".f");if(!b)return;
   syncFm(b.dataset.f);fmNote.hidden=true;
 });
 fm.addEventListener("click",ev=>{const c=ev.target.closest(".fm-c");if(!c)return;
-  const k=c.dataset.f,b=fl.querySelector('.f[data-f="'+k+'"]');
+  const k=c.dataset.f,b=fl.querySelector('.f[data-f="'+k+'"]'),amb=document.getElementById("ambiances-"+k);
+  if(!b&&amb){amb.scrollIntoView({behavior:"smooth",block:"start"});return}
   if(b){b.click()}else{fl.querySelector('.f[data-f="all"]').click();syncFm(k);
     fmNote.textContent="Le format "+c.textContent.trim()+" est disponible : demandez-nous les références et les photos par WhatsApp.";fmNote.hidden=false}
   document.getElementById("catalogue-liste").scrollIntoView({behavior:"smooth",block:"start"});
