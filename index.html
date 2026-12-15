@@ -103,7 +103,7 @@ section{padding:92px 0}
 .fmts{padding:76px 0 56px;background:#fff}
 .fm-t{text-align:center;font-size:clamp(30px,4.4vw,48px);color:var(--g9)}
 .fm-s{text-align:center;margin-top:10px;font-size:clamp(15px,1.6vw,18px);color:var(--txt)}
-.fm-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:14px;margin-top:36px}
+.fm-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:36px}
 .fm-c{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:14px;padding:20px 8px 16px;background:#fff;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;font:700 15px 'Plus Jakarta Sans',sans-serif;color:var(--g9);transition:transform .2s,border-color .2s,background .2s,color .2s,box-shadow .2s}
 .fm-c .ic{display:flex;align-items:center;justify-content:center;width:64px;height:64px}
 .fm-c .ic i{display:block;border:2px solid var(--g7);border-radius:3px;background:linear-gradient(rgba(255,255,255,.6) 1px,transparent 1px) 0 0/50% 50%,linear-gradient(90deg,rgba(255,255,255,.6) 1px,transparent 1px) 0 0/50% 50%,linear-gradient(135deg,#C9E2B3,var(--g6))}
@@ -112,7 +112,7 @@ section{padding:92px 0}
 .fm-c[aria-pressed=true] .ic i{border-color:#fff}
 .fm-n{text-align:center;margin:-14px 0 22px;font-size:15px;color:var(--txt)}
 .fm-n[hidden]{display:none}
-@media(max-width:1000px){.fm-grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:1000px){.fm-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:600px){.fm-grid{grid-template-columns:repeat(2,1fr);gap:10px}}
 /* Titre du catalogue */
 .cat-h{max-width:none;text-align:center;margin-bottom:28px}
@@ -456,7 +456,7 @@ const cat=document.getElementById("cat"),fl=document.getElementById("fl"),FG=byF
 const PER5=["30x90","30x60","25x50","20x60","60x120","25x90"],seen={};   // 5 photos par ligne ; tous les autres formats : 6 par ligne
 cat.innerHTML=P.slice().sort((a,b)=>area(b.f)-area(a.f)).map(p=>{const k=fk(p.f),first=!seen[k];seen[k]=1;return cardP(p).replace('class="',`data-k="${k}" data-format="${k}" class="fmt-${k} ${PER5.includes(k)?"per5 ":"per6 "}${first?"first ":""}`)}).join("");
 fl.innerHTML='<button class="f" data-f="all" aria-pressed="true">Tout</button>'+FG.map(g=>`<button class="f" data-f="${g.k}" aria-pressed="false">${g.f}</button>`).join("");
-const FM=["120x120","60x120","80x80","30x90","60x60","20x120","25x75","50x50","30x60","45x45","25x50","40x40","20x60","35x35"],
+const FM=FG.map(g=>g.f),   // uniquement les formats présents dans le catalogue (ceux des filtres)
   fm=document.getElementById("fm"),fmNote=document.getElementById("fm-note");
 fm.innerHTML=FM.map(f=>{const [w,h]=f.split("x").map(Number),m=Math.max(w,h),k=fk(f);
   return `<button type="button" class="fm-c" data-f="${k}" aria-pressed="false"><span class="ic"><i style="width:${Math.round(w/m*56)}px;height:${Math.round(h/m*56)}px"></i></span>${f} cm</button>`}).join("");
@@ -491,21 +491,7 @@ const A=[
  {n:"PARGAS 25x75",f:"25x75",t:"Effet marbre crème et noir, veines dorées",d:"Deux teintes assorties : crème veiné d’or et noir intense.",k:"pierre",i:"PARGAS 25x75 amb.jpeg"},  // ← nom exact du fichier
  {n:"RIVER 25x75",f:"25x75",t:"Beige clair et gris, aspect béton",d:"Un décor graphique en relief pour une salle de bain contemporaine.",k:"beton",i:"RIVER 25x75 amb.jpeg"},  // ← nom exact du fichier
  {n:"SELECTA 25x75",f:"25x75",t:"Tons neutres, du clair au gris",d:"Une palette sobre pour une salle de bain épurée, avec décor en relief.",k:"beton",i:"SELECTA 25x75 amb.jpeg"},  // ← nom exact du fichier
- {n:"TRAVERTIN BEIGE 25x75",f:"25x75",t:"Effet travertin beige",d:"Un aspect pierre naturelle pour une salle de bain chaleureuse.",k:"pierre",i:"TRAVERTIN BEIGE 25x75 amb.jpeg"},  // ← nom exact du fichier
- {f:"30x60",solo:1,i:"WhatsApp Image 2026-12-11 at 01.35.09.jpeg"},  // ← nom exact du fichier (photo seule)
- {f:"30x60",solo:1,i:"WhatsApp Image 2026-12-11 at 01.35.10.jpeg"},  // ← nom exact du fichier (photo seule)
- {f:"30x60",solo:1,i:"WhatsApp Image 2026-12-11 at 01.35.22.jpeg"},  // ← nom exact du fichier (photo seule)
- {f:"30x60",solo:1,i:"WhatsApp Image 2026-12-11 at 01.35.22 (1).jpeg"},  // ← nom exact du fichier (photo seule)
- {f:"30x60",solo:1,i:"WhatsApp Image 2026-12-11 at 01.35.22 (2).jpeg"},  // ← nom exact du fichier (photo seule)
- {f:"30x60",solo:1,i:"WhatsApp Image 2026-12-11 at 01.35.22 (3).jpeg"},  // ← nom exact du fichier (photo seule)
- {f:"30x60",solo:1,i:"WhatsApp Image 2026-12-11 at 01.35.22 (4).jpeg"},  // ← nom exact du fichier (photo seule)
- {f:"30x60",solo:1,i:"WhatsApp Image 2026-12-11 at 01.35.23.jpeg"},  // ← nom exact du fichier (photo seule)
- {f:"30x60",solo:1,i:"WhatsApp Image 2026-12-11 at 01.35.23 (1).jpeg"},  // ← nom exact du fichier (photo seule)
- {f:"30x60",solo:1,i:"WhatsApp Image 2026-12-11 at 01.35.23 (2).jpeg"},  // ← nom exact du fichier (photo seule)
- {f:"30x60",solo:1,i:"WhatsApp Image 2026-12-11 at 01.35.23 (3).jpeg"},  // ← nom exact du fichier (photo seule)
- {f:"30x60",solo:1,i:"WhatsApp Image 2026-12-11 at 01.35.23 (4).jpeg"},  // ← nom exact du fichier (photo seule)
- {f:"30x60",solo:1,i:"WhatsApp Image 2026-12-11 at 01.35.23 (5).jpeg"},  // ← nom exact du fichier (photo seule)
- {f:"30x60",solo:1,i:"WhatsApp Image 2026-12-11 at 01.35.23 (6).jpeg"}  // ← nom exact du fichier (photo seule)
+ {n:"TRAVERTIN BEIGE 25x75",f:"25x75",t:"Effet travertin beige",d:"Un aspect pierre naturelle pour une salle de bain chaleureuse.",k:"pierre",i:"TRAVERTIN BEIGE 25x75 amb.jpeg"}  // ← nom exact du fichier
 ];
 const ag=document.getElementById("ag"),pz=document.getElementById("pz"),sl=document.getElementById("sl");
 const cardFull=a=>`<article class="amb"><div class="ph sw ${a.k}"><img src="${encodeURI(a.i)}" alt="Carrelage ${a.n} : ${lc(a.t)}" data-name="${a.n}" loading="lazy" decoding="async" onerror="imgFail(this)"></div><div class="b"><span class="tag">${a.t}</span><h3>${a.n}</h3><p class="meta">${a.d}</p><a class="btn btn-g btn-s" href="${WA}?text=${encodeURIComponent("Bonjour Calicarreaux, l’ambiance « "+a.n+" » m’intéresse. Pouvez-vous me conseiller ?")}" target="_blank" rel="noopener"><svg class="i"><use href="#wa"/></svg>Demander sur WhatsApp</a></div></article>`;
