@@ -113,6 +113,10 @@ section{padding:92px 0}
 .fh::after{content:"";flex:1;height:1px;background:var(--line)}
 .fg+.fg{margin-top:56px}
 .card.solo{align-self:start}
+.mg .cgt{grid-column:1/-1;display:flex;align-items:center;gap:18px;font-size:clamp(28px,3.6vw,36px);margin:0 0 4px}
+.mg .cgt::after{content:"";flex:1;height:1px;background:var(--line)}
+.mg .cgt:not(:first-child){margin-top:40px}
+.card .wa-ph{position:absolute;inset:0;display:block;z-index:1}
 .mg{display:grid;grid-template-columns:repeat(30,1fr);gap:16px;align-items:start}
 .mg .card{display:block;width:100%;margin:0;min-width:0;grid-column-end:span 5}
 .mg .card.per5{grid-column-end:span 6}
@@ -434,16 +438,18 @@ const fk=f=>f.toLowerCase().replace(/\s/g,"").split("x").map(Number).sort((a,b)=
 const area=f=>f.toLowerCase().split("x").reduce((a,b)=>a*b,1);
 const byFormat=list=>{const g={};list.forEach(x=>{const k=fk(x.f);(g[k]=g[k]||{k:k,f:x.f,items:[]}).items.push(x)});return Object.values(g).sort((a,b)=>area(b.f)-area(a.f))};
 const cardP=p=>p.solo
- ?`<article class="card solo${p.f.toLowerCase().split("x")[0]===p.f.toLowerCase().split("x")[1]?" sq":""}"><div class="sw pierre"><img src="${encodeURI(p.i)}" alt="Carrelage ${p.f} en showroom" data-quiet="1" loading="lazy" decoding="async" onerror="imgFail(this)"></div></article>`
+ ?`<article class="card solo${p.f.toLowerCase().split("x")[0]===p.f.toLowerCase().split("x")[1]?" sq":""}"><div class="sw pierre"><a class="wa-ph" href="${WA}?text=${encodeURIComponent("Bonjour Calicarreaux, je souhaite des informations sur le format "+p.f)}" target="_blank" rel="noopener" aria-label="Demander le format ${p.f} sur WhatsApp"><img src="${encodeURI(p.i)}" alt="Carrelage ${p.f} en showroom" data-quiet="1" loading="lazy" decoding="async" onerror="imgFail(this)"></a></div></article>`
  :`<article class="card${p.f.toLowerCase().split("x")[0]===p.f.toLowerCase().split("x")[1]?" sq":""}"><div class="sw ${p.k}"><img src="${encodeURI(p.i)}" alt="Carrelage ${p.n} : ${lc(p.t)}" data-name="${p.n}" loading="lazy" decoding="async" onerror="imgFail(this)"></div><div class="b"><span class="tag">${p.t}</span><h3>${p.n}</h3><p class="meta">${p.m}</p><a class="ask" href="${WA}?text=${encodeURIComponent("Bonjour Calicarreaux, je souhaite des informations sur : "+p.n)}" target="_blank" rel="noopener">Demander sur WhatsApp</a></div></article>`;
 const cat=document.getElementById("cat"),fl=document.getElementById("fl"),FG=byFormat(P);
-const PER5=["30x90","30x60","25x50","20x60","60x120"],seen={};   // 5 photos par ligne ; tous les autres formats : 6 par ligne
-cat.innerHTML=P.slice().sort((a,b)=>area(b.f)-area(a.f)).map(p=>{const k=fk(p.f),first=!seen[k];seen[k]=1;return cardP(p).replace('class="',`data-k="${k}" data-format="${k}" class="fmt-${k} ${PER5.includes(k)?"per5 ":"per6 "}${first?"first ":""}`)}).join("");
+const PER5=["30x90","30x60","25x50","20x60","60x120"];   // 5 photos par ligne ; tous les autres formats : 6 par ligne
+const groupHTML=g=>{const k=g.k;return `<h3 class="cgt" id="cat-${k}">${g.f}</h3>`+g.items.map((p,i)=>cardP(p).replace('class="',`data-k="${k}" data-format="${k}" class="fmt-${k} ${PER5.includes(k)?"per5 ":"per6 "}${i?"":"first "}`)).join("")};
+const showCat=k=>{cat.innerHTML=FG.filter(g=>k==="all"||g.k===k).map(groupHTML).join("")};
+showCat("all");
 fl.innerHTML='<button class="f" data-f="all" aria-pressed="true">Tout</button>'+FG.map(g=>`<button class="f" data-f="${g.k}" aria-pressed="false">${g.f}</button>`).join("");
 const fmNote=document.getElementById("fm-note");
 fl.addEventListener("click",ev=>{const b=ev.target.closest(".f");if(!b)return;
   fl.querySelectorAll(".f").forEach(x=>x.setAttribute("aria-pressed",x===b));
-  cat.querySelectorAll(".card").forEach(c=>c.classList.toggle("hide",!(b.dataset.f==="all"||c.classList.contains("fmt-"+b.dataset.f))));
+  showCat(b.dataset.f);
   fmNote.hidden=true;
 });
 
