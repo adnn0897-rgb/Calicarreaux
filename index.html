@@ -99,21 +99,8 @@ section{padding:92px 0}
 .why h3{font-size:30px;margin-bottom:6px}
 
 /* Catalogue */
-/* Formats des carreaux */
-.fmts{padding:76px 0 56px;background:#fff}
-.fm-t{text-align:center;font-size:clamp(30px,4.4vw,48px);color:var(--g9)}
-.fm-s{text-align:center;margin-top:10px;font-size:clamp(15px,1.6vw,18px);color:var(--txt)}
-.fm-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:36px}
-.fm-c{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:14px;padding:20px 8px 16px;background:#fff;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;font:700 15px 'Plus Jakarta Sans',sans-serif;color:var(--g9);transition:transform .2s,border-color .2s,background .2s,color .2s,box-shadow .2s}
-.fm-c .ic{display:flex;align-items:center;justify-content:center;width:64px;height:64px}
-.fm-c .ic i{display:block;border:2px solid var(--g7);border-radius:3px;background:linear-gradient(rgba(255,255,255,.6) 1px,transparent 1px) 0 0/50% 50%,linear-gradient(90deg,rgba(255,255,255,.6) 1px,transparent 1px) 0 0/50% 50%,linear-gradient(135deg,#C9E2B3,var(--g6))}
-.fm-c:hover{transform:translateY(-3px);border-color:var(--g6);box-shadow:0 12px 24px -16px rgba(27,67,50,.5)}
-.fm-c[aria-pressed=true]{background:var(--g9);color:#fff;border-color:var(--g9)}
-.fm-c[aria-pressed=true] .ic i{border-color:#fff}
 .fm-n{text-align:center;margin:-14px 0 22px;font-size:15px;color:var(--txt)}
 .fm-n[hidden]{display:none}
-@media(max-width:1000px){.fm-grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:600px){.fm-grid{grid-template-columns:repeat(2,1fr);gap:10px}}
 /* Titre du catalogue */
 .cat-h{max-width:none;text-align:center;margin-bottom:28px}
 .cat-h h2{font-size:clamp(24px,3vw,32px)}
@@ -260,7 +247,7 @@ footer a:hover{color:#fff}
       <div class="stack"><h1><span>Qualité</span><span>Design</span><span>Conseil</span><span>Service</span></h1>
       <p class="script">Votre intérieur<em>notre passion</em></p></div>
       <div class="cta">
-        <a class="btn btn-logo" href="#catalogue">Découvrir le catalogue <span aria-hidden="true">→</span></a>
+        <a class="btn btn-logo" href="#catalogue-liste">Découvrir le catalogue <span aria-hidden="true">→</span></a>
         <a class="btn btn-o" href="https://wa.me/212661210444" target="_blank" rel="noopener"><svg class="i"><use href="#wa"/></svg>Contact sur WhatsApp</a>
       </div>
     </div>
@@ -277,17 +264,9 @@ footer a:hover{color:#fff}
   </div>
 </section>
 
-<section class="fmts" id="catalogue" aria-labelledby="fm-titre">
-  <div class="wrap">
-    <h2 class="fm-t" id="fm-titre">Formats des carreaux</h2>
-    <p class="fm-s">Toutes nos dimensions disponibles</p>
-    <div class="fm-grid" id="fm" role="group" aria-label="Choisir un format"></div>
-  </div>
-</section>
-
 <section class="mint" id="catalogue-liste">
   <div class="wrap">
-    <div class="sh cat-h"><h2>Catalogue</h2></div>
+    <div class="sh cat-h"><h2>Formats et catalogue</h2></div>
     <div class="fl" id="fl" role="group" aria-label="Filtrer par format"></div>
     <p class="fm-n" id="fm-note" role="status" hidden></p>
     <div class="mg" id="cat"></div>
@@ -345,7 +324,7 @@ footer a:hover{color:#fff}
 <footer>
   <div class="wrap">
     <div><b>CALICARREAUX</b><br>Showroom de carrelage et revêtement, Meknès</div>
-    <ul><li><a href="#catalogue">Catalogue</a></li><li><a href="#ambiances">Ambiances</a></li><li><a href="#avis">Avis</a></li><li><a href="#contact">Contact</a></li></ul>
+    <ul><li><a href="#catalogue-liste">Catalogue</a></li><li><a href="#ambiances">Ambiances</a></li><li><a href="#avis">Avis</a></li><li><a href="#contact">Contact</a></li></ul>
     <div>© <span id="yr"></span> Calicarreaux</div>
   </div>
 </footer>
@@ -375,12 +354,12 @@ function imgFail(img){
    → solo:1 = photo affichée seule, sans nom ni texte (il suffit de donner f, solo et i). Sans solo:1, la carte affiche nom, texte et bouton WhatsApp.
    Espaces et accents sont gérés automatiquement (encodeURI) : n’écrivez pas %20. */
 const P=[
- {n:"AQUA 120x120 Turkey",f:"120x120",c:"marbre",t:"Effet marbre, poli",m:"Fond blanc lumineux et fines veines brun-gris. Origine : Turquie.",k:"marble",i:"AQUA 120x120 Turkey.jpeg"},  // ← nom exact du fichier
- {n:"MISHA BEIGE 120x120 Turkey",f:"120x120",c:"beton",t:"Effet béton",m:"Teinte claire nuancée, aspect béton. Origine : Turquie.",k:"pierre",i:"MISHA BEIGE 120x120 Turkey.jpeg"},  // ← nom exact du fichier
- {n:"MISHA GREY 120x120 turkey",f:"120x120",c:"beton",t:"Effet béton, mat",m:"Gris clair nuancé, fini mat. Origine : Turquie.",k:"beton",i:"MISHA GREY 120x120 turkey.jpeg"},  // ← nom exact du fichier
- {n:"NICE GREY 120x120 Turkey",f:"120x120",c:"beton",t:"Effet béton, mat",m:"Gris clair presque uni, fini mat. Origine : Turquie.",k:"beton",i:"NICE GREY 120x120 Turkey.jpeg"},  // ← nom exact du fichier
- {n:"NICE IVORY MAT 120x120 Turkey",f:"120x120",c:"beton",t:"Effet béton, mat",m:"Ivoire clair presque uni, fini mat. Origine : Turquie.",k:"blanc",i:"NICE IVORY MAT 120x120 Turkey.jpeg"},  // ← nom exact du fichier
- {n:"TRAVERTINO 120x120 Turkey",f:"120x120",c:"pierre",t:"Effet travertin, mat",m:"Veinage vertical naturel en tons clairs. Origine : Turquie.",k:"pierre",i:"TRAVERTINO 120x120 Turkey.jpeg"},  // ← nom exact du fichier
+ {f:"120x120",solo:1,i:"AQUA 120x120 Turkey.jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"120x120",solo:1,i:"MISHA BEIGE 120x120 Turkey.jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"120x120",solo:1,i:"MISHA GREY 120x120 turkey.jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"120x120",solo:1,i:"NICE GREY 120x120 Turkey.jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"120x120",solo:1,i:"NICE IVORY MAT 120x120 Turkey.jpeg"},  // ← nom exact du fichier (photo seule)
+ {f:"120x120",solo:1,i:"TRAVERTINO 120x120 Turkey.jpeg"},  // ← nom exact du fichier (photo seule)
  {f:"30x60",solo:1,i:"WhatsApp Image 2026-12-13 at 16.20.44.jpeg"},  // ← nom exact du fichier (photo seule)
  {f:"30x60",solo:1,i:"WhatsApp Image 2026-12-13 at 16.20.44 (1).jpeg"},  // ← nom exact du fichier (photo seule)
  {f:"30x60",solo:1,i:"WhatsApp Image 2026-12-13 at 16.20.43.jpeg"},  // ← nom exact du fichier (photo seule)
@@ -455,22 +434,11 @@ const cat=document.getElementById("cat"),fl=document.getElementById("fl"),FG=byF
 const PER5=["30x90","30x60","25x50","20x60","60x120"],seen={};   // 5 photos par ligne ; tous les autres formats : 6 par ligne
 cat.innerHTML=P.slice().sort((a,b)=>area(b.f)-area(a.f)).map(p=>{const k=fk(p.f),first=!seen[k];seen[k]=1;return cardP(p).replace('class="',`data-k="${k}" data-format="${k}" class="fmt-${k} ${PER5.includes(k)?"per5 ":"per6 "}${first?"first ":""}`)}).join("");
 fl.innerHTML='<button class="f" data-f="all" aria-pressed="true">Tout</button>'+FG.map(g=>`<button class="f" data-f="${g.k}" aria-pressed="false">${g.f}</button>`).join("");
-const FM=[...FG.map(g=>g.f),"25x75"].filter((f,i,a)=>a.findIndex(x=>fk(x)===fk(f))===i).sort((a,b)=>area(b)-area(a)),   // formats du catalogue (filtres) + 25x75
-  fm=document.getElementById("fm"),fmNote=document.getElementById("fm-note");
-fm.innerHTML=FM.map(f=>{const [w,h]=f.split("x").map(Number),m=Math.max(w,h),k=fk(f);
-  return `<button type="button" class="fm-c" data-f="${k}" aria-pressed="false"><span class="ic"><i style="width:${Math.round(w/m*56)}px;height:${Math.round(h/m*56)}px"></i></span>${f} cm</button>`}).join("");
-const syncFm=k=>fm.querySelectorAll(".fm-c").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f===k));
+const fmNote=document.getElementById("fm-note");
 fl.addEventListener("click",ev=>{const b=ev.target.closest(".f");if(!b)return;
   fl.querySelectorAll(".f").forEach(x=>x.setAttribute("aria-pressed",x===b));
   cat.querySelectorAll(".card").forEach(c=>c.classList.toggle("hide",!(b.dataset.f==="all"||c.classList.contains("fmt-"+b.dataset.f))));
-  syncFm(b.dataset.f);fmNote.hidden=true;
-});
-fm.addEventListener("click",ev=>{const c=ev.target.closest(".fm-c");if(!c)return;
-  const k=c.dataset.f,b=fl.querySelector('.f[data-f="'+k+'"]'),amb=document.getElementById("ambiances-"+k);
-  if(!b&&amb){amb.scrollIntoView({behavior:"smooth",block:"start"});return}
-  if(b){b.click()}else{fl.querySelector('.f[data-f="all"]').click();syncFm(k);
-    fmNote.textContent="Le format "+c.textContent.trim()+" est disponible : demandez-nous les références et les photos par WhatsApp.";fmNote.hidden=false}
-  document.getElementById("catalogue-liste").scrollIntoView({behavior:"smooth",block:"start"});
+  fmNote.hidden=true;
 });
 
 /* ───── AMBIANCES : vos photos ─────
